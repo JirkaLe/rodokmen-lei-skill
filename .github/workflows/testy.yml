@@ -17,6 +17,8 @@ jobs:
     # Debian 13 kvůli ImageMagicku 7 (samotné Ubuntu mívá verzi 6)
     container: node:22-trixie
     steps:
-      - run: apt-get update -q && apt-get install -qy --no-install-recommends imagemagick python3 python3-pil git curl
+      # fonts-urw-base35: bez výchozího písma skončí „magick montage“ chybou
+      - run: apt-get update -q && apt-get install -qy --no-install-recommends imagemagick fonts-urw-base35 python3 python3-pil python3-venv git curl
       - uses: actions/checkout@v6
-      - run: python3 -I tests/spust_vse.py
+      # Python ve vlastní složce: test_aktualizace nechává v PATH jen ji a čeká, že tam není git
+      - run: python3 -m venv --system-site-packages /opt/testy && /opt/testy/bin/python3 -I tests/spust_vse.py
