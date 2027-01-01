@@ -1,0 +1,47 @@
+---
+// Život osoby podle let; u každé události zápis, který ji dokládá. Skládá se sám z faktů a zápisů (lib/udalosti.js).
+import PersonLink from './PersonLink.astro';
+import { records, href } from '../lib/data.js';
+import { vekText } from '../lib/udalosti.js';
+const { udalosti } = Astro.props;
+---
+<ol class="zivot">
+  {udalosti.map((u) => {
+    const img = u.zapisy.find((r) => records[r].img);
+    return (
+      <li class:list={{ vedlejsi: u.jenZapis || u.dite }}>
+        <div class="kdy">{u.datum}</div>
+        <div class="co">
+          <div>
+            {u.typ && <strong>{u.typ}</strong>}{u.dite && <>: <PersonLink slug={u.dite} showYears={false} /></>}
+            {u.typ && u.text && ' · '}{u.text}{u.vek != null && <span class="muted small"> (věk {vekText(u.vek)})</span>}
+            {u.jenZapis && <><span class="kind">{records[u.zapisy[0]].kindName}</span><a href={href.record(u.zapisy[0])}>{records[u.zapisy[0]].title}</a></>}
+          </div>
+          {!u.jenZapis && u.zapisy.length > 0 && (
+            <div class="small muted">Zápis: {u.zapisy.map((r, i) => <>{i > 0 && ' · '}<a href={href.record(r)}>{records[r].title}</a></>)}</div>
+          )}
+        </div>
+        {img && <a class="nahled" href={href.record(img)} tabindex="-1" aria-hidden="true"><img src={`/img/${img}.jpg`} alt="" loading="lazy" /></a>}
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .zivot { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+  .zivot li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 0.2rem 1.6rem; padding: 0.45rem 0; position: relative; }
+  .kdy { text-align: right; font-family: var(--serif); color: #5a4632; }
+  /* svislá čára a tečka mezi datem a událostí */
+  .co::before { content: ''; position: absolute; left: 8.3rem; top: 0; bottom: 0; border-left: 2px solid var(--line); }
+  .co::after { content: ''; box-sizing: border-box; position: absolute; left: calc(8.3rem - 4px); top: 0.95rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .vedlejsi .co::after { background: var(--bg); border: 2px solid var(--accent); }
+  .zivot li:first-child .co::before { top: 1rem; }
+  .zivot li:last-child .co::before { bottom: calc(100% - 1rem); }
+  .nahled img { display: block; width: 9rem; height: 3.4rem; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; }
+  @media (max-width: 640px) {
+    .zivot li { grid-template-columns: minmax(0, 1fr); padding-left: 1.5rem; }
+    .kdy { text-align: left; }
+    .co::before { left: 4px; }
+    .co::after { left: 0; }
+  }
+</style>

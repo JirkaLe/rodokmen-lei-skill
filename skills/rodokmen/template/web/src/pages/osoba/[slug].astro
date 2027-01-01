@@ -4,6 +4,8 @@ import PersonLink from '../../components/PersonLink.astro';
 import Record from '../../components/Record.astro';
 import Pedigree from '../../components/Pedigree.astro';
 import MobileTree from '../../components/MobileTree.astro';
+import ZivotPodleLet from '../../components/ZivotPodleLet.astro';
+import { zivot } from '../../lib/udalosti.js';
 import { people, families, lineByK, records, dateKey, href, statusClass } from '../../lib/data.js';
 
 export function getStaticPaths() {
@@ -12,6 +14,9 @@ export function getStaticPaths() {
 const p = people[Astro.params.slug];
 const line = p.line ? lineByK[p.line] : null;
 const recs = [...new Set(p.records)].filter((r) => records[r]).sort((a, b) => dateKey(records[a].date) - dateKey(records[b].date));
+const { udalosti, ostatni } = zivot(p, people, records);
+const osa = udalosti.length > 1;   // jediná událost osu nepotřebuje, fakta zůstanou jako seznam
+const fakta = osa ? ostatni : p.facts;
 const path = [...p.path].reverse().filter(Boolean);
 ---
 <Base title={p.name} description={`${p.name} ${p.years} – ${p.rel}`}>
@@ -30,8 +35,10 @@ const path = [...p.path].reverse().filter(Boolean);
     <p class="note">V rodokmenu dvakrát – pedigree collapse: je předkem přes {p.children.map((c, i) => <>{i > 0 && ' i přes '}<PersonLink slug={c} /></>)}.
       Podruhé jako {p.also.map((a) => a.rel).join(', ')}.</p>
   )}
-  {p.facts.length > 0 && <ul class="facts">{p.facts.map((f) => <li>{f}</li>)}</ul>}
+  {fakta.length > 0 && <ul class="facts">{fakta.map((f) => <li>{f}</li>)}</ul>}
   {p.note && <p class="note">{p.note}</p>}
+
+  {osa && <><h2>Život podle let</h2><ZivotPodleLet udalosti={udalosti} /></>}
 
   <h2>Rodina</h2>
   <div class="grid2">

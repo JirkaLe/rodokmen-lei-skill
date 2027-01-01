@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import PersonLink from '../components/PersonLink.astro';
+import { recordList, records, people, byK, lines, config, href } from '../lib/data.js';
+import { casovaOsa } from '../lib/udalosti.js';
+const { udalosti, chyby } = casovaOsa({ recordList, records, people, byK, osa: config.osa });
+for (const ch of chyby) console.warn(`POZOR: web.json → osa: „${ch}“ nejde zobrazit (chybí nadpis nebo datum, nebo zápis neexistuje)`);
+const stoleti = [...new Set(udalosti.map((u) => Math.ceil(u.kdy.y / 100)))];
+const vybranych = udalosti.filter((u) => u.vybrana).length;
+const rody = Object.values(lines).sort((a, b) => a.k - b.k).filter((l) => udalosti.some((u) => u.rody.includes(l.k)));
+---
+<Base title="Časová osa">
+  <h1>Časová osa</h1>
+  <p class="lead">Co se v rodině dělo, rok po roce. Nadpis vede na zápis, ze kterého událost známe.</p>
+
+  {udalosti.length === 0 ? <p class="muted">Zatím tu není žádný zápis s datem.</p> : (
+    <div class="osa" data-pagefind-ignore>
+      <div class="osa-volby">
+        {vybranych > 0 && vybranych < udalosti.length && (
+          <label>Ukázat <select id="osa-co"><option value="vse">všechny události ({udalosti.length})</option><option value="vybrane" selected={vybranych >= 5}>jen vybrané ({vybranych})</option></select></label>
+        )}
+        {rody.length > 1 && (
+          <label>Rod <select id="osa-rod"><option value="">všechny</option>{rody.map((l) => <option value={l.k} data-slug={l.slug}>{l.name}</option>)}</select></label>
+        )}
+        {stoleti.length > 1 && <span class="osa-skok">{stoleti.map((s) => <a class="chip" href={`#stoleti-${s}`}>{s}. století</a>)}</span>}
+      </div>
+      <p class="muted" id="osa-nic" hidden>Pro tento výběr tu žádná událost není.</p>
+      {stoleti.map((s) => (
+        <section id={`stoleti-${s}`}>
+          <h2>{s}. století</h2>
+          <ol>
+            {udalosti.filter((u) => Math.ceil(u.kdy.y / 100) === s).map((u) => {
+              const z = u.zapis ? records[u.zapis] : null;
+              return (
+                <li data-rody={u.rody.join(' ')} data-vybrana={u.vybrana ? '' : undefined}>
+                  <div class="rok">{u.kdy.y}{u.datum !== String(u.kdy.y) && <span>{u.datum}</span>}</div>
+                  <div class="udalost">
+                    <h3>{z ? <a href={href.record(z.key)}>{u.nadpis}</a> : u.nadpis}</h3>
+                    {u.text && <p>{u.text}</p>}
+                    {u.osoby.length > 0 && <p class="small muted">{u.osoby.map((o, i) => <>{i > 0 && ', '}<PersonLink slug={o} showYears={false} /></>)}</p>}
+                  </div>
+                  {z?.img && <a class="vyrez" href={href.record(z.key)} tabindex="-1" aria-hidden="true"><img src={`/img/${z.key}.jpg`} alt="" loading="lazy" /></a>}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+    </div>
+  )}
+
+  <script>
+    const co = document.querySelector<HTMLSelectElement>('#osa-co');
+    const rod = document.querySelector<HTMLSelectElement>('#osa-rod');
+    const filtr = () => {
+      let celkem = 0;
+      document.querySelectorAll<HTMLElement>('.osa section').forEach((s) => {
+        let n = 0;
+        s.querySelectorAll<HTMLElement>('li').forEach((li) => {
+          li.hidden = (co?.value === 'vybrane' && !('vybrana' in li.dataset)) || (!!rod?.value && !li.dataset.rody!.split(' ').includes(rod.value));
+          if (!li.hidden) n++;
+        });
+        s.hidden = !n;
+        document.querySelector<HTMLElement>(`.osa-skok a[href="#${s.id}"]`)?.toggleAttribute('hidden', !n);
+        celkem += n;
+      });
+      const nic = document.querySelector<HTMLElement>('#osa-nic');
+      if (nic) nic.hidden = celkem > 0;
+    };
+    // odkaz ze stránky rodu (/osa/?rod=novakove) ukáže všechny události toho rodu
+    const slug = new URLSearchParams(location.search).get('rod');
+    const volba = slug && [...(rod?.options ?? [])].find((o) => o.dataset.slug === slug);
+    if (rod && volba) { rod.value = volba.value; if (co) co.value = 'vse'; }
+    co?.addEventListener('change', filtr);
+    rod?.addEventListener('change', filtr);
+    filtr();
+  </script>
+</Base>
+
+<style>
+  [hidden] { display: none !important; }
+  .osa-volby { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; margin: 1rem 0; }
+  .osa-volby select { font: inherit; padding: 0.25rem 0.5rem; border: 1px solid #cfc5b6; border-radius: 6px; background: #fff; max-width: 100%; }
+  .osa-skok { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  section { scroll-margin-top: 5rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 15rem; gap: 0.3rem 2.2rem; padding: 0 0 1.8rem; position: relative; }
+  li::before { content: ''; position: absolute; left: 7.6rem; top: 0.5rem; bottom: -0.5rem; border-left: 2px solid var(--line); }
+  li:last-child::before { bottom: 0; }
+  li::after { content: ''; box-sizing: border-box; position: absolute; left: calc(7.6rem - 4px); top: 0.55rem; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  li[data-vybrana]::after { background: var(--accent); }
+  .rok { text-align: right; font: 1.6rem/1.2 var(--serif); color: #5a4632; }
+  .rok span { display: block; font: 0.8rem var(--sans); color: var(--muted); }
+  .udalost { grid-column: 2; }
+  .udalost h3 { margin: 0.15rem 0 0.2rem; font-size: 1.25rem; }
+  .udalost h3 a { color: inherit; text-decoration: none; }
+  .udalost h3 a:hover { text-decoration: underline; }
+  .udalost p { margin: 0.2rem 0; }
+  .vyrez img { display: block; width: 100%; max-height: 9rem; object-fit: cover; object-position: left top; border: 1px solid var(--line); border-radius: 6px; }
+  @media (max-width: 760px) {
+    li { grid-template-columns: minmax(0, 1fr); padding-left: 1.6rem; }
+    li::before { left: 4px; }
+    li::after { left: 0; }
+    .rok { text-align: left; }
+    .rok span { display: inline; margin-left: 0.6rem; }
+    .udalost { grid-column: 1; }
+    .vyrez { max-width: 22rem; }
+  }
+</style>
