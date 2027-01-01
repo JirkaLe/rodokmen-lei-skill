@@ -24,6 +24,11 @@ Najdeš v ní `tools/` (nástroje), `template/` (šablona projektu a webu) a `re
   Web staví Vercel sám po sloučení do `main`; Cloudflare, Netlify ani ruční nasazení z návodu nepoužívej.
 - **Souhlasy:** co smíš bez ptaní (sloučení a web, citlivé věci z minulosti), je v `CLAUDE.md` projektu, oddíl „Souhlasy uživatele“.
   Bez zapsaného „ano“ se ptej. Podrobnosti o žijících lidech se řídí vždy podle `reference/soukromi.md`.
+- **Archivy, které omezují AI nebo automaty** (v `portaly.md` „jen v prohlížeči“): má-li projekt v „Souhlasy uživatele“ u čtení
+  s asistentem „ano“, uživatel výklad z odstavců „Podmínky archivu“ zná a přijal ho. Archiv normálně používej, znovu se neptej
+  a nenahrazuj ho jiným jen kvůli podmínkám. Chybí-li řádek nebo odpověď, zeptej se jednou (řekni, že je to výklad, ne svolení
+  archivu) a odpověď tam zapiš. Platí, jen když je uživatel u toho (ne v naplánované úloze), v prohlížeči, po jednom snímku
+  a tempem z `portaly.md`. Podmínky a CAPTCHU odklikává on. Zákaz skriptů, brzda a stopka po odmítnutí platí dál i s „ano“.
 - **Než začneš hledat, přečti `reference/zkusenosti.md`** – zkušenosti z praxe, které ostatní návody nemají.
 
 ## Jak mluvit s uživatelem

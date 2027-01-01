@@ -20,6 +20,7 @@ Tohle má přednost před staršími poznámkami v `data/STAV.md` o větvích, s
 Platí jen to, co je tu zapsané; prázdné = zeptat se a odpověď doplnit.
 - Uložit, sloučit do `main` a zveřejnit na webu bez ptaní, když řeknu „pokračuj“:
 - Citlivé věci z minulosti (nemanželské děti, nemoci…) dávat na web bez schvalování:
+- Číst se mnou v prohlížeči i archivy, které omezují AI nebo automaty (jsem u toho, po jednom snímku, za podmínky archivu odpovídám já):
 
 ## Skilly nejsou k dispozici?
 Řekni to uživateli hned na začátku: plugin se přidává na claude.ai → Customize → Plugins a načte se
