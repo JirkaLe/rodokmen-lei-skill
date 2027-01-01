@@ -1,0 +1,22 @@
+# Všechny testy při každé žádosti o sloučení a po každé změně hlavní verze. Na weby archivů se nechodí.
+name: Testy
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Debian 13 kvůli ImageMagicku 7 (samotné Ubuntu mívá verzi 6)
+    container: node:22-trixie
+    steps:
+      - run: apt-get update -q && apt-get install -qy --no-install-recommends imagemagick python3 python3-pil git curl
+      - uses: actions/checkout@v6
+      - run: python3 -I tests/spust_vse.py

@@ -58,7 +58,7 @@ def main():
 
     with open("data/zaznamy.json", encoding="utf-8") as f:
         klice = [z["klic"] for z in json.load(f)]
-    obrazek = next((k for k in reversed(klice) if os.path.exists(f"vyrezy/{k}.jpg")), klice[-1])
+    obrazek = next((k for k in reversed(klice) if os.path.exists(f"vyrezy/{k}.jpg")), "zadny")  # 401 má přijít i na neexistující
     chyby = []
     for cesta in ("/", "/pribehy/", f"/img/{obrazek}.jpg", "/pagefind/pagefind-entry.json", "/data/web.json"):
         kod, _, robots = stahni(cesta)
