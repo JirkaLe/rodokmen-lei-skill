@@ -14,6 +14,7 @@
 #        doplněk za místem vždy za čárkou: "× datum místo, partner", "† datum místo, příčina: cholera")
 #   r    klíče zápisů z data/zaznamy.json, které osobu dokládají
 #   note poznámka: proč je údaj nejistý, rozpory, odkud se vzal
+#   vazba="prob"  jen když je osoba doložená, ale vztah k dítěti (poloviční číslo) ne; důvod do note
 #   sex  jen u osoby 1: "M" nebo "F" (u ostatních plyne z čísla)
 # Žijící lidé: jen jméno a rok narození (soukromí), note="Žijící – údaje jen základní."
 # Neznámý otec nemanželského dítěte: dict(n="otec neuveden", st="unk", f=[], note="…")

@@ -19,6 +19,11 @@ except Exception:   # noqa: BLE001 – starší nebo místně upravený export_w
     def vlastni_text(fakty, muz): return " ".join(fakty)   # noqa: E704
     def zil_v(text, rx, fary=False): return bool(rx.search(text))   # noqa: E704
 
+try:   # nemožná data a nejslabší články (vlastní nástroj této verze)
+    import souvislosti
+except ImportError:
+    souvislosti = None
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 
@@ -174,6 +179,10 @@ def main():
             err.append(f"SAME: {a} -> {c}, ale číslo {a} nemá v P vlastní řádek (stačí jméno a f=[\"TÁŽ OSOBA jako {c}\"]) – export webu by spadl")
         elif not P[c].get("n") or P[c]["n"] in ("?",) or P[c]["n"].startswith(("otec neuveden", "matka neuvedena")):
             err.append(f"SAME: {a} -> {c}, ale osoba {c} je zástupná (bez jména) – alias musí ukazovat na skutečnou osobu")
+    if souvislosti and not err:   # s chybnými čísly nebo SAME by výsledek nedával smysl
+        err += souvislosti.spatna_vazba(P)
+        warn += souvislosti.nemozna_data(P, SAME)
+        info += souvislosti.prehled(P, SAME)
     for k in LINES:
         if k not in range(8, 16):
             err.append(f"LINES: rod {k} – rody mají čísla 8 až 15 (pradědečci a prababičky)")

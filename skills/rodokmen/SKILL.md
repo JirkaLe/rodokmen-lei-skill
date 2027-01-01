@@ -16,7 +16,7 @@ uživatel dodává znalost rodiny, rozhoduje sporná místa a schvaluje, co jde 
 **Složka tohoto skillu** (dále `SKILL_DIR`) je ta, kterou ti systém ukázal při načtení skillu („Base directory“; v Codexu složka, kde leží tento `SKILL.md`).
 Najdeš v ní `tools/` (nástroje), `template/` (šablona projektu a webu) a `reference/` (podrobné návody – čti je, až je potřebuješ):
 `instalace.md` (příprava počítače, Windows), `matriky.md` (čtení matrik, pasti), `portaly.md` (archivy), `metodika.md`
-(spojování záznamů, ztotožnění, mrtvé body, prameny mimo ČR), `zkusenosti.md` (zkušenosti z praxe), `scitani.md` (sčítání lidu 1857–1921), `data.md`
+(spojování záznamů, ztotožnění, mrtvé body, prameny mimo ČR), `zkusenosti.md` (zkušenosti z praxe), `amerika.md` (vystěhovalci do USA), `scitani.md` (sčítání lidu 1857–1921), `data.md`
 (formát dat, import stromu), `pribehy.md`, `web.md`, `soukromi.md`.
 
 **Úpravy této verze (mají přednost před zbytkem návodu):**
@@ -30,6 +30,8 @@ Najdeš v ní `tools/` (nástroje), `template/` (šablona projektu a webu) a `re
   archivu) a odpověď tam zapiš. Platí, jen když je uživatel u toho (ne v naplánované úloze), v prohlížeči, po jednom snímku
   a tempem z `portaly.md`. Podmínky a CAPTCHU odklikává on. Zákaz skriptů, brzda a stopka po odmítnutí platí dál i s „ano“.
 - **Než začneš hledat, přečti `reference/zkusenosti.md`** – zkušenosti z praxe, které ostatní návody nemají.
+- **Rozhovor s rodinou:** u každého údaje zapiš, jak to dotyčný ví (viděl sám, slyšel od koho, rodinná tradice). Ptej se otevřeně
+  a neříkej předem, co čekáš. Odešel-li někdo do USA nebo tam rodina žije, čti `reference/amerika.md`.
 
 ## Jak mluvit s uživatelem
 - **Česky, stručně, lidsky.** Žádný žargon bez vysvětlení (Kekulé, N/O/Z, apu…). Místo „commitnu“ řekni „uložím“.
@@ -319,6 +321,7 @@ místo, jinak archiv zablokuje požadavky.
 | `zapis.py` | zápis do `data/*.json` a odkazů `r` v `osoby.py` beze změny formátu |
 | `mista.py` | místa pro mapu (OpenStreetMap) |
 | `brno_encyklopedie.py` | Encyklopedie dějin města Brna: adresy, povolání, hroby |
+| `souvislosti.py` | nemožná data a nejslabší články rodokmenu (pouští ho i `kontrola.py`) |
 | `napady.py` | náměty na zajímavosti z dat |
 | `kramerius_kraj.py`, `mzk.py`, `mzk_text.py`, `mzk_vyrez.py` | krajské knihovny a MZK: hledání, text stran, výřez okolo slova (`zkusenosti.md`) |
 | `kolo_lib.py`, `vzor_kola.py` | zápis celého kola jedním skriptem |
