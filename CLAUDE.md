@@ -1,15 +1,32 @@
-# Správa repozitáře rodokmen-skill
+# Správa rodokmen-lei-skill
 
-Vydání nové verze: zvedni číslo ve třech místech najednou – `.claude-plugin/plugin.json` (`version`),
-`skills/rodokmen/VERZE` (podle něj Claude u uživatele pozná, že má aktualizovat projekt) a README na dvou místech – nahoře „Aktuální verze: X.Y.Z (vydána D. M. RRRR)“ a v požadavcích
-„Stav k D. M. RRRR (verze X.Y.Z)“, vždy s číslem verze i datem vydání.
-Do `CHANGELOG.md` přidej nahoru sekci `## X.Y.Z – D. M. RRRR` (Nové / Opravy / Návody, krátké odrážky pro uživatele,
-čísla issues jako `#11`). Po commitu a pushi vytvoř tag a vydání na GitHubu s textem té sekce:
-`awk '/^## X.Y.Z /{f=1;next} /^## /{f=0} f' CHANGELOG.md > /tmp/notes.md && gh release create vX.Y.Z --target main --title "X.Y.Z" --notes-file /tmp/notes.md`.
-Mění-li se formát mezi `tools/` a `template/web/`, otestuj i aktualizaci projektu založeného předchozí verzí
-(`novy_projekt.py` na stejnou složku, `npm install`, `npm run data`, `npm run build`).
+**Repozitář je určený ke zveřejnění: žádná jména, místa ani odkazy z konkrétních rodokmenů**, ani v příkladech (Novák, Holice), ani v textu
+commitů. Autor commitů je adresa GitHubu noreply. Základ je `sarsonj/rodokmen-skill` (vzdálený repozitář `autor`,
+`git remote add autor https://github.com/sarsonj/rodokmen-skill`). Opravuje se **jen tady**, rodokmeny
+si změnu převezmou samy na začátku dalšího kola. Plugin se načítá z účtu claude.ai (Customize → Plugins), v počítači i v cloudu.
+S uživatelem mluv česky a bez žargonu.
 
-Návody (`skills/rodokmen/SKILL.md`, `reference/*.md`) nesmí kynout. Každé pravidlo je celé jen na jednom místě, jinde na něj
-vede nejvýš věta s odkazem. Než přidáš nové (i z cizího PR), prohledej návody, jestli už tam není, a radši uprav
-stávající. `SKILL.md` se čte při každém použití: patří do něj jen to, co platí vždy, podrobnosti do `reference/`.
-Příklad jen tam, kde bez něj pravidlo není jasné. U každého vydání porovnej velikost návodů s předchozí verzí.
+## Co je tu navíc
+| Soubor | K čemu |
+|---|---|
+| `skills/kolo/`, `hooks/hooks.json` | celé kolo: verze, git, sloučení, web; kontrola při startu (mlčí mimo rodokmeny) |
+| `skills/rodokmen/reference/zkusenosti.md` | zkušenosti z praxe |
+| `skills/rodokmen/AUTOR_VERZE` | z jaké verze autora vycházíme |
+| `tools/`: `kolo_lib`, `vzor_kola`, `fronta_aron`, `kramerius_kraj`, `mzk*` | vlastní nástroje |
+| `template/`: `vercel.json`, `.rodokmen/`, `CLAUDE.md`, `web/vercel/`, `web/scripts/vercel-build.mjs` | web na Vercelu |
+
+V autorových souborech měň co nejméně, každá změna je možný konflikt při přebírání. Úvodní odstavec „Úpravy této verze“ v `SKILL.md` má
+přednost před zbytkem autorova návodu.
+
+## Vydání změny
+1. Zapracuj `poznamky_pro_skill.md` z rodokmenů: obecně, bez jmen a údajů o rodinách. Hotové řádky pak v projektu smaž při dalším kole.
+   Každé pravidlo jen na jednom místě, návody nesmí kynout.
+2. `python3 -I tests/spust_vse.py` (`test_brzda` a `test_mezipamet` na Macu neprojdou ani v originálu, chybí adresa 127.0.0.x).
+3. Mění-li se `tools/` nebo `template/`, **zvedni `skills/rodokmen/VERZE`**, jinak ji rodokmeny nepřevezmou. Jen návody a `kolo`:
+   číslo nech. `version` v `.claude-plugin/plugin.json` schválně není: plugin se pak řídí uloženými změnami.
+4. Vyzkoušej převzetí na čerstvém klonu jednoho rodokmenu (`novy_projekt.py`, `vercel-build.mjs`, `kontrola.py`), pak ulož a nahraj.
+
+## Nová verze od autora
+`git fetch autor && git merge autor/main` (nikdy rebase). U konfliktu nech obojí, u `VERZE` zdejší. Autorova čísla ve `VERZE` a `version`
+v `plugin.json` nepřebírej, novou verzi zapiš do `AUTOR_VERZE`. Přidal-li autor totéž (nástroj, poznatek), nech jeho a zdejší smaž.
+Zkontroluj, jestli jeho změny neodporují „Úpravám této verze“. Pak postup Vydání změny.

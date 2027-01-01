@@ -16,8 +16,15 @@ uživatel dodává znalost rodiny, rozhoduje sporná místa a schvaluje, co jde 
 **Složka tohoto skillu** (dále `SKILL_DIR`) je ta, kterou ti systém ukázal při načtení skillu („Base directory“; v Codexu složka, kde leží tento `SKILL.md`).
 Najdeš v ní `tools/` (nástroje), `template/` (šablona projektu a webu) a `reference/` (podrobné návody – čti je, až je potřebuješ):
 `instalace.md` (příprava počítače, Windows), `matriky.md` (čtení matrik, pasti), `portaly.md` (archivy), `metodika.md`
-(spojování záznamů, ztotožnění, mrtvé body, prameny mimo ČR), `scitani.md` (sčítání lidu 1857–1921), `data.md`
+(spojování záznamů, ztotožnění, mrtvé body, prameny mimo ČR), `zkusenosti.md` (zkušenosti z praxe), `scitani.md` (sčítání lidu 1857–1921), `data.md`
 (formát dat, import stromu), `pribehy.md`, `web.md`, `soukromi.md`.
+
+**Úpravy této verze (mají přednost před zbytkem návodu):**
+- **Uložení, sloučení, web:** všechno řeší skill `kolo` (vedle, `SKILL_DIR/../kolo/SKILL.md`). „Pokračuj“ = celé kolo.
+  Web staví Vercel sám po sloučení do `main`; Cloudflare, Netlify ani ruční nasazení z návodu nepoužívej.
+- **Souhlasy:** co smíš bez ptaní (sloučení a web, citlivé věci z minulosti), je v `CLAUDE.md` projektu, oddíl „Souhlasy uživatele“.
+  Bez zapsaného „ano“ se ptej. Podrobnosti o žijících lidech se řídí vždy podle `reference/soukromi.md`.
+- **Než začneš hledat, přečti `reference/zkusenosti.md`** – zkušenosti z praxe, které ostatní návody nemají.
 
 ## Jak mluvit s uživatelem
 - **Česky, stručně, lidsky.** Žádný žargon bez vysvětlení (Kekulé, N/O/Z, apu…). Místo „commitnu“ řekni „uložím“.
@@ -35,6 +42,8 @@ Najdeš v ní `tools/` (nástroje), `template/` (šablona projektu a webu) a `re
 1. Jsi ve složce projektu? (`data/STAV.md` existuje.) → Přečti `data/STAV.md`, konec `data/research_log.md`
    a pokračuj podle sekce „Rozpracováno“. Krátce uživateli shrň, kde jste skončili.
    **Verze:** spusť `python3 -I SKILL_DIR/tools/verze.py <složka projektu>` a řiď se posledním řádkem:
+   - `NOVA_VERZE_AUTORA` → vyšla nová verze původního skillu. V rodokmenu nic nedělej, převezme ji správce této verze; uživateli
+     to řekni, jen když je správcem on.
    - `NOVA_VERZE_SKILLU` → jednou větou řekni, že vyšla nová verze, a poraď, jak aktualizovat skill (vypíše jak);
      projekt aktualizuj až z nového skillu (po restartu), nikdy ne z klonu GitHubu. `PROJEKT_NOVEJSI` → jen poraď
      aktualizovat skill. `SKILL_NEZJISTEN` → spusť kontrolu znovu ze `SKILL_DIR`.
@@ -249,12 +258,13 @@ Skill se zlepšuje podle zkušeností lidí, kteří ho používají. **Průbě�
 (v kořeni projektu) chyby nástrojů a webu (příkaz, co se stalo, jak jsi to obešel), nové archivy a postupy, které
 fungovaly, místa, kde návod mlčel nebo radil špatně, a co uživatel chtěl, ale skill to neuměl. Piš obecně a stručně –
 technický postup, ne údaje o rodině.
-**Ve vhodnou chvíli** (po zveřejnění webu, na konci velkého kola, když je v poznámkách něco podstatného; ne pořád)
-připomeň uživateli, že je může poslat správci skillu:
+**Tahle verze skillu** má vlastního správce: chyby a nápady přijímá jako issue na github.com/JirkaLe/rodokmen-lei-skill, obecné
+věci k původnímu skillu jeho autor e-mailem. Ve vhodnou chvíli, ne pořád, to uživateli připomeň. Je-li správcem uživatel sám,
+zapracuj poznámky rovnou v repozitáři skillu podle jeho `CLAUDE.md`. Postup odeslání:
 1. Projdi poznámky a odstraň nebo zobecni osobní údaje.
 2. Vypiš je do chatu celé, jako jeden blok k zkopírování.
-3. Požádej uživatele, ať je pošle e-mailem na **sarsonj@gmail.com** (předmět třeba „Rodokmen skill – poznámky“) –
-   autor užitečné změny rád zapracuje, aby je měli i ostatní; může připsat i vlastní postřehy.
+3. Uživatel je vloží do issue (je veřejné, ať v něm není nic o rodině), nebo je pošle autorovi původního skillu na
+   **sarsonj@gmail.com**.
 **Nic sám neposílej** (žádný e-mail, formulář ani issue). Až uživatel řekne, že poslal, zapiš do
 `poznamky_pro_skill.md` „odesláno <datum>“ a další poznámky piš pod tuto čáru.
 
@@ -307,6 +317,9 @@ místo, jinak archiv zablokuje požadavky.
 | `mista.py` | místa pro mapu (OpenStreetMap) |
 | `brno_encyklopedie.py` | Encyklopedie dějin města Brna: adresy, povolání, hroby |
 | `napady.py` | náměty na zajímavosti z dat |
+| `kramerius_kraj.py`, `mzk.py`, `mzk_text.py`, `mzk_vyrez.py` | krajské knihovny a MZK: hledání, text stran, výřez okolo slova (`zkusenosti.md`) |
+| `kolo_lib.py`, `vzor_kola.py` | zápis celého kola jedním skriptem |
+| `fronta_aron.py` | jedna společná fronta stahování z ARONu pro víc pomocníků |
 | `kontrola.py` | kontrola dat; hlásí i citlivé údaje na webu a kdy psát příběh |
 | `slusne.py` | brzda proti zablokování archivem (`stav`, `zastav`, `odblokuj`) |
 | `export_web.py`, `fan_chart.py` | data → web (volá ho `npm run data`); vějíř jako plakát k tisku |

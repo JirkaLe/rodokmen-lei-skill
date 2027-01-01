@@ -1,9 +1,10 @@
 {
-  "name": "rodokmen",
-  "version": "0.13.1",
-  "description": "Rodokmen z českých matrik a rodinný web – průvodce pro začátečníky (česky).",
+  "name": "rodokmen-lei-skill",
+  "description": "Rodokmen z českých matrik a rodinný web pro více rodokmenů, v počítači i v cloudu. Vychází ze skillu Jindřicha Šaršona.",
   "author": {
-    "name": "Jindřich Šaršon"
+    "name": "JirkaLe"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/JirkaLe/rodokmen-lei-skill",
+  "repository": "https://github.com/JirkaLe/rodokmen-lei-skill"
 }

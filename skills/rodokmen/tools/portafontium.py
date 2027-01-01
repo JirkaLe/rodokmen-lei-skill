@@ -114,6 +114,9 @@ def get(url, binary=False):
             err = e
         except (OSError, http.client.HTTPException) as e:   # i useknutý přenos (IncompleteRead)
             err = e
+            if "certificate has expired" in str(e):   # opakování nepomůže; ověřování se nevypíná
+                sys.exit("Porta fontium má prošlý bezpečnostní certifikát, opravit ho musí archiv. Ověřování nevypínej: "
+                         "zkus to za den, nebo mezitím použij jiný pramen (tools/kramerius.py) a už stažené snímky.")
     sys.exit(f"Porta fontium neodpovídá ({err}): {url}")
 
 

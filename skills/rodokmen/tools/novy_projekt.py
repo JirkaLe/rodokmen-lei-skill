@@ -455,8 +455,12 @@ def main():
     for d in ("vyrezy", "zdroje", "dokumenty", "pracovni"):
         os.makedirs(os.path.join(dst, d), exist_ok=True)
     os.makedirs(os.path.join(dst, ".claude"), exist_ok=True)
-    for name in ("CLAUDE.md", "AGENTS.md", ".gitignore", ".gitattributes", "poznamky_pro_skill.md", os.path.join(".claude", "launch.json")):
+    os.makedirs(os.path.join(dst, ".rodokmen"), exist_ok=True)   # údaje skillu kolo
+    for name in ("CLAUDE.md", "AGENTS.md", ".gitignore", ".gitattributes", "poznamky_pro_skill.md", "vercel.json",
+                 os.path.join(".claude", "launch.json"), os.path.join(".rodokmen", "adresa_webu.txt"), os.path.join(".rodokmen", "vyrizene.txt")):
         out = os.path.join(dst, name)
+        if not os.path.isfile(os.path.join(SKILL, "template", name)):
+            continue
         if not os.path.lexists(out) and not mimo(dst, out) and not kolize(dst, out):   # ne přes odkaz mimo projekt
             copy(os.path.join(SKILL, "template", name), out)
     nastaveni(dst, True if "--hlidac" in sys.argv else False if "--bez-hlidace" in sys.argv else None)

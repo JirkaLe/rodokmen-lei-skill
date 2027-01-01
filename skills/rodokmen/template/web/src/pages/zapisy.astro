@@ -22,7 +22,7 @@ const kinds = [...new Set(list.map((r) => r.kindName))];
           <td><a href={href.record(r.key)}>{r.title}</a><div class="small muted">{r.volume || r.vdesc}</div>
             {r.orig && (
               <details class="transcript">
-                <summary>Text z matriky a překlad</summary>
+                <summary>Původní text a překlad</summary>
                 <div class="tr-grid"><div><h4>Přepis originálu</h4><p class="tr-orig">{r.orig}</p></div><div><h4>Překlad</h4><p class="tr-cs">{r.cs}</p></div></div>
               </details>
             )}

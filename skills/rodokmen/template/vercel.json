@@ -1,0 +1,7 @@
+{
+ "framework": null,
+ "installCommand": "(dnf install -y -q ImageMagick >/dev/null 2>&1 || echo 'ImageMagick nejde nainstalovat - rámečky ve výřezech na webu nebudou') && npm ci --prefix web",
+ "buildCommand": "cd web && node scripts/vercel-build.mjs",
+ "outputDirectory": "web/dist",
+ "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}

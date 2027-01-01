@@ -4,6 +4,7 @@ Použití: python3 -I <skill>/tools/verze.py [<složka projektu>]
 
 GitHubu se ptá nejvýš jednou za 24 hodin (mezipaměť ~/.cache/rodokmen_verze.json, Windows %LOCALAPPDATA%),
 bez sítě nebo při chybě se ho prostě nezeptá. Poslední řádek začíná „→“ a klíčovým slovem pro Clauda:
+  NOVA_VERZE_AUTORA   (soubor AUTOR_VERZE) vyšla novější verze původního skillu, než z jaké tahle vychází
   NOVA_VERZE_SKILLU   na GitHubu je novější verze než nainstalovaný skill – ať uživatel aktualizuje skill
                       (projekt se pak aktualizuje z nového skillu, ne z GitHubu)
   AKTUALIZUJ_PROJEKT  nainstalovaný skill je novější než projekt – nabídni novy_projekt.py
@@ -79,7 +80,8 @@ def nainstalovany(projekt_dir):
     projekt = os.path.realpath(projekt_dir) if projekt_dir else None
     try:
         with open(os.path.join(cfg, "plugins", "installed_plugins.json"), encoding="utf-8") as f:
-            zaznamy = json.load(f).get("plugins", {}).get("rodokmen@rodokmen-skill", [])
+            zaznamy = json.load(f).get("plugins", {})
+        zaznamy = zaznamy.get("rodokmen-lei-skill@rodokmen-lei-skill") or zaznamy.get("rodokmen@rodokmen-skill", [])
     except (OSError, ValueError, AttributeError):
         zaznamy = []
     poradi = []
@@ -153,6 +155,10 @@ def main():
     print(f"GitHub (nejnovější vydání): {gh or 'nezjištěno (bez sítě nebo GitHub neodpověděl)'}")
 
     s, p, g = cislo(skill), cislo(projekt), cislo(gh)
+    autor = cislo(cti(os.path.join(SKILL, "AUTOR_VERZE")))   # tahle verze má vlastní čísla, GitHub autora je jiná řada
+    nova_autora = bool(autor and g and g > autor)
+    if autor:
+        g = None
     if g and s and g > s:
         if je_codex(SKILL):
             jak = "v Codexu: `codex plugin marketplace upgrade rodokmen-skill`, pak restart Codexu"
@@ -177,6 +183,9 @@ def main():
     elif not s:
         print("→ SKILL_NEZJISTEN: nainstalovaný skill jsem nenašel, verzi skillu neporovnávám. Spusť kontrolu ze složky\n"
               "  skillu: python3 -I SKILL_DIR/tools/verze.py <složka projektu>")
+    elif nova_autora:
+        print(f"→ NOVA_VERZE_AUTORA: původní skill má verzi {gh}, tenhle vychází z {'.'.join(map(str, autor))}. V rodokmenu nic nedělej,\n"
+              "  převezme ji správce skillu v jeho repozitáři.")
     else:
         print("→ AKTUALNI")
 

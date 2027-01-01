@@ -1,0 +1,2 @@
+# Větve a neuložené změny, které jsou posouzené a nic z nich v hlavní verzi nechybí.
+# Formát: otisk (vypíše ho stav_verzi.py) a důvod. Skript je pak už nehlásí.

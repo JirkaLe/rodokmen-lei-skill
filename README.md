@@ -1,4 +1,31 @@
-# Rodokmen – skill pro Claude Code
+# rodokmen-lei-skill
+
+Skill pro Claude Code: rodokmen z českých matrik a rodinný web, **pro jeden i více rodokmenů, stejně v počítači i v cloudu**.
+
+Vychází ze skillu [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) (autor Jindřich Šaršon, licence MIT) a přidává:
+- **`kolo`**: řeknete „pokračuj“ a Claude si srovná verze, pracuje, uloží do gitu, vyřeší konflikty, sloučí a zkontroluje web.
+  Co smí bez ptaní, určíte v `CLAUDE.md` svého rodokmenu.
+- **web na Vercelu** za rodinnou otázkou, sestaví se sám po sloučení do hlavní verze,
+- nástroje pro krajské knihovny a zápis nálezů, zkušenosti z praxe (`skills/rodokmen/reference/zkusenosti.md`).
+
+**Instalace v počítači i v cloudu:** claude.ai → Customize → Plugins → Add marketplace → `JirkaLe/rodokmen-lei-skill`, přidat plugin
+a zapnout Sync automatically. **Jen v počítači:**
+```bash
+claude plugin marketplace add JirkaLe/rodokmen-lei-skill
+claude plugin install rodokmen-lei-skill@rodokmen-lei-skill
+```
+Máte-li původní plugin `rodokmen`, odinstalujte ho, ať se nepletou. Pak v prázdné složce řekněte „chci začít rodokmen“.
+
+Plugin při startu sezení spouští `skills/kolo/stav_verzi.py`. Mimo rodokmeny hned skončí; v rodokmenu stáhne stav z vašeho GitHubu
+a složku bez vlastních změn posune na hlavní verzi. Nic nemaže a nic neodesílá.
+
+**Rodinná data patří do vlastního soukromého repozitáře, nikdy sem**, ani do issues.
+
+---
+
+*Dál je původní README. Instalace, aktualizace a čísla verzí v něm platí pro původní skill.*
+
+## Původní README: Rodokmen – skill pro Claude Code
 
 ![Rodokmen z matrik a rodinný web – vějíř předků, mapa a zajímavosti](docs/banner.jpg)
 

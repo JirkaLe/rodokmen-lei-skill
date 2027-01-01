@@ -15,3 +15,5 @@ netlify/edge-functions/
 cloudflare/worker.js
 wrangler.jsonc
 .wrangler
+.vercel
+.env*

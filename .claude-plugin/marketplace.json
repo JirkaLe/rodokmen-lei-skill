@@ -1,12 +1,12 @@
 {
-  "name": "rodokmen-skill",
+  "name": "rodokmen-lei-skill",
   "description": "Skill pro Claude Code: rodokmen z českých matrik a rodinný web.",
   "owner": {
-    "name": "Jindřich Šaršon"
+    "name": "JirkaLe"
   },
   "plugins": [
     {
-      "name": "rodokmen",
+      "name": "rodokmen-lei-skill",
       "source": "./",
       "description": "Rodokmen z českých matrik a rodinný web – průvodce pro začátečníky (česky)."
     }

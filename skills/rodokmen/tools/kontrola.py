@@ -170,6 +170,8 @@ def main():
             err.append(f"SAME: {a} -> {c}, ale jedno číslo je předkem druhého – osoba by byla svým vlastním předkem")
         elif c not in P:
             err.append(f"SAME: {a} -> {c}, ale osoba {c} neexistuje")
+        elif a not in P:
+            err.append(f"SAME: {a} -> {c}, ale číslo {a} nemá v P vlastní řádek (stačí jméno a f=[\"TÁŽ OSOBA jako {c}\"]) – export webu by spadl")
         elif not P[c].get("n") or P[c]["n"] in ("?",) or P[c]["n"].startswith(("otec neuveden", "matka neuvedena")):
             err.append(f"SAME: {a} -> {c}, ale osoba {c} je zástupná (bez jména) – alias musí ukazovat na skutečnou osobu")
     for k in LINES:
