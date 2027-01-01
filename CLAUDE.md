@@ -12,6 +12,7 @@ S uživatelem mluv česky a bez žargonu.
 | `skills/kolo/`, `hooks/hooks.json` | celé kolo: verze, git, sloučení, web; kontrola při startu (mlčí mimo rodokmeny) |
 | `skills/rodokmen/reference/zkusenosti.md` | zkušenosti z praxe |
 | `skills/rodokmen/AUTOR_VERZE` | z jaké verze autora vycházíme |
+| `tests/kolo/`, `tests/nastroje/`, `tests/spust_vse.py`, `.github/workflows/testy.yml` | testy vlastních částí a jejich spouštění |
 | `tools/`: `kolo_lib`, `vzor_kola`, `fronta_aron`, `kramerius_kraj`, `mzk*` | vlastní nástroje |
 | `template/`: `vercel.json`, `.rodokmen/`, `CLAUDE.md`, `web/vercel/`, `web/scripts/vercel-build.mjs` | web na Vercelu |
 
@@ -23,6 +24,7 @@ přednost před zbytkem autorova návodu.
    Každé pravidlo jen na jednom místě, návody nesmí kynout.
 2. `python3 -I tests/spust_vse.py` (na Macu neprojdou `test_brzda` a `test_mezipamet`, chybí
    adresa 127.0.0.x; v cloudu `test_ramecky`, chybí ImageMagick 7).
+   Po nahrání je spustí i GitHub (`.github/workflows/testy.yml`), tam musí projít všechny. Nový vlastní nástroj dostane test v `tests/nastroje/`.
 3. Mění-li se `tools/` nebo `template/`, **zvedni `skills/rodokmen/VERZE`**, jinak ji rodokmeny nepřevezmou. Jen návody a `kolo`:
    číslo nech. `version` v `.claude-plugin/plugin.json` schválně není: plugin se pak řídí uloženými změnami.
 4. Vyzkoušej převzetí na čerstvém klonu jednoho rodokmenu (`novy_projekt.py`, `vercel-build.mjs`, `kontrola.py`), pak ulož a nahraj.

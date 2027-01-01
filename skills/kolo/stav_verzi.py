@@ -147,7 +147,10 @@ def main():
         otisk = hashlib.sha1((z + "\n" + rozdil).encode()).hexdigest()[:12]
         if otisk in hotove:
             continue
-        casy = [os.path.getmtime(p) for r in z.splitlines() if os.path.exists(p := os.path.join(w, r[3:].strip('"')))]
+        # jména zvlášť přes -z: ve výpisu výš git diakritiku přepisuje a první řádek je oříznutý
+        jmena = [j for a in (("diff", "--name-only", "-z", "HEAD"), ("ls-files", "-o", "--exclude-standard", "-z"))
+                 for j in git(*a, cwd=w)[1].split("\0") if j]
+        casy = [os.path.getmtime(p) for j in jmena if os.path.exists(p := os.path.join(w, j))]
         stari = f", naposledy změněno před {(time.time() - max(casy)) / 3600:.0f} h" if casy else ""
         ukoly.append(f"Neuložená práce v jiné složce: {w} ({len(z.splitlines())} souborů{stari}, otisk {otisk}).")
 
