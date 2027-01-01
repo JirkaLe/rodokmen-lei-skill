@@ -2,6 +2,8 @@
 
 Skill pro Claude Code: rodokmen z českých matrik a rodinný web, **pro jeden i více rodokmenů, stejně v počítači i v cloudu**.
 
+**Skill je v češtině:** návody, hlášky nástrojů i hotový web. Držíme se tím rozhodnutí autora, původní skill je také český.
+
 Vychází ze skillu [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) (autor Jindřich Šaršon, licence MIT) a přidává:
 - **`kolo`**: řeknete „pokračuj“ a Claude si srovná verze, pracuje, uloží do gitu, vyřeší konflikty, sloučí a zkontroluje web.
   Co smí bez ptaní, určíte v `CLAUDE.md` svého rodokmenu.
