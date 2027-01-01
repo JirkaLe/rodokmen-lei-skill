@@ -88,7 +88,12 @@ gh pr create --base main --title "…" --body "…"
 gh pr merge <číslo> --merge --match-head-commit "$(git rev-parse HEAD)"
 ```
 Má-li větev otevřený PR, nový nezakládej. Hlásí-li GitHub konflikt, `main` se mezitím posunul: zpět na krok 3.
-V cloudu může chybět `gh`; použij nástroje GitHubu, které sezení má. Větev se po sloučení už nepoužívá.
+V cloudu `gh pr …` skončí chybou 403 (GraphQL). Použij nástroje GitHubu, které sezení má, nebo REST (`R` = vlastník/repozitář):
+```bash
+gh api repos/R/pulls -f base=main -f head=<větev> -f title="…" -f body="…"
+gh api -X PUT repos/R/pulls/<číslo>/merge -f merge_method=merge -f sha="$(git rev-parse HEAD)"
+```
+Větev se po sloučení už nepoužívá.
 
 ## 5. Web
 ```bash

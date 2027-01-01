@@ -76,6 +76,20 @@ def verze_skillu():
             f"python3 -I {os.path.join(SKILL, 'tools', 'novy_projekt.py')} . (SKILL.md, krok 1)")
 
 
+def otevrene_zadosti():
+    """Otevřené PR přes REST; `gh pr list` používá GraphQL a ten cloudová sezení odmítají (403). None = nezjištěno."""
+    m = re.search(r"([^/:]+/[^/:]+?)(?:\.git)?/?$", git("remote", "get-url", "origin")[1])
+    if not m or not shutil.which("gh"):
+        return None
+    try:
+        r = subprocess.run(["gh", "api", f"repos/{m.group(1)}/pulls?state=open&per_page=100"],
+                           capture_output=True, text=True, timeout=20)
+        seznam = json.loads(r.stdout) if r.returncode == 0 else None
+        return seznam if isinstance(seznam, list) else None
+    except (subprocess.TimeoutExpired, ValueError, OSError):
+        return None
+
+
 def main():
     ok, koren = git("rev-parse", "--show-toplevel")
     if not ok:
@@ -149,14 +163,11 @@ def main():
         videno.add(sha)
         ukoly.append(f"Nesloučená větev {jmeno} ({datum}, {sha}): {popis[:110]}")
 
-    if shutil.which("gh"):
-        try:
-            r = subprocess.run(["gh", "pr", "list", "--state", "open", "--json", "number,title,headRefName"],
-                               capture_output=True, text=True, timeout=20)
-            for p in json.loads(r.stdout or "[]"):
-                ukoly.append(f"Otevřená žádost o sloučení č. {p['number']} ({p['headRefName']}): {p['title'][:110]}")
-        except (subprocess.TimeoutExpired, ValueError, OSError):
-            pass
+    zadosti = otevrene_zadosti()
+    for p in zadosti or []:
+        ukoly.append(f"Otevřená žádost o sloučení č. {p['number']} ({p['head']['ref']}): {p['title'][:110]}")
+    if zadosti is None:
+        print("Otevřené žádosti o sloučení se nepodařilo zjistit, ověř je jinak (nesloučené větve kontroluji zvlášť).")
 
     if u := verze_skillu():
         ukoly.append(u)
