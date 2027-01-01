@@ -4,6 +4,9 @@ Poznatky z několika rodokmenů, které v `matriky.md`, `metodika.md` a `portaly
 oddílu, ne jako deník podle dat.
 
 ## Kde hledat a v jakém pořadí
+- **Nejdřív nejslabší článek.** Chybný krok dítě → rodič znehodnotí všechny předky za ním. `kontrola.py` na konci vypíše
+  nejisté kroky podle toho, kolik předků za nimi stojí (všechny `souvislosti.py`). Vyřešit je i dokázat, že je krok špatně. Rodiče
+  kvůli tomu neodpojuj sám: ukaž uživateli doklady a počkej na „ano“.
 - **Vybírej podle mezer, ne podle posledního zápisu.** Vypiš přímé předky, kterým v `osoby.py` chybí rodiče (číslo n bez 2n
   a 2n+1), a začni nejnižšími čísly. Když větev dvě až tři kola nic nepřinese, přejdi na jinou.
 - **Rejstřík první, v celém rozsahu let.** Sňatek rodičů mohl být i 15–20 let před známým dítětem (první manželství,
@@ -30,6 +33,9 @@ oddílu, ne jako deník podle dat.
   vypadá jako F nebo D, G jako H nebo S, otevřená 4 jako 7.
 - **Nečitelné příjmení neluštit donekonečna:** vypiš z rejstříku křtů všechny rodiny té vsi a doby a hledej podle
   křestních jmen rodičů. Když osoba pod čteným písmenem není, ačkoli rok a dům sedí, je nejspíš špatně přečtené.
+- **Doklad o osobě není doklad o vztahu.** Zápis musí spojit právě toto dítě s právě těmito rodiči. Je-li rodič doložený, ale
+  vztah jen pravděpodobný, dej mu v `osoby.py` `vazba="prob"` a do `note` důvod. Otce a matku posuzuj zvlášť: porovnej svatbu
+  s daty dětí, starší děti mohou být z prvního manželství.
 - **Dva stejnojmenní hospodáři:** vypiš všechny nositele jména, rozděl je podle vsi a manželky a porovnej data (dítě jednoho
   těsně před svatbou druhého). Často rozhodne úmrtí jednoho z nich s věkem a manželkou. Když ne, rodiče nepřipojuj.
 - **Jiné jméno manželky ve svatbě a ve křtech:** nejdřív hledej úmrtí první ženy, teprve pak zapisuj druhý sňatek.
@@ -44,7 +50,9 @@ oddílu, ne jako deník podle dat.
 - U pravděpodobného ztotožnění zapiš, **čím by se dalo vyvrátit**.
 
 ## Čtení
-- **Revize po každých asi 50 zápisech:** přečti výřez naslepo ve velkém přiblížení, teprve pak porovnej s přepisem. Chyby
+- **Revize po každých asi 50 zápisech:** vylosuj (ne vyber) asi 10 zápisů, i těch jistých. Přečti výřez naslepo ve velkém
+  přiblížení, teprve pak porovnej s přepisem. Čte-li pomocník, nedávej mu jména, očekávání ani výmluvný název souboru, jen „kdo
+  se narodil a kdo jsou rodiče?“. Vyjde-li jiný rodič nebo víc než jedna chyba z deseti, zkontroluj další. Chyby
   bývají u kmotrů, svědků, kněží a rodných příjmení matek. Ověřená čtení opakujících se jmen veď v `data/jmena_fary.md`.
 - **Linie se zasekla?** Přečti znovu výchozí zápis v plném rozlišení. Chybný věk nebo stav pošle hledání o desítky let vedle.
 - Stopu z náhledu piš do deníku jen „k ověření“. Číslo domu a sloupce N/O/Z v rejstříku čti až z ostrého obrazu.

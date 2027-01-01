@@ -8,7 +8,9 @@ Vychází ze skillu [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen
 - **`kolo`**: řeknete „pokračuj“ a Claude si srovná verze, pracuje, uloží do gitu, vyřeší konflikty, sloučí a zkontroluje web.
   Co smí bez ptaní, určíte v `CLAUDE.md` svého rodokmenu.
 - **web na Vercelu** za rodinnou otázkou, sestaví se sám po sloučení do hlavní verze,
-- nástroje pro krajské knihovny a zápis nálezů, zkušenosti z praxe (`skills/rodokmen/reference/zkusenosti.md`).
+- nástroje pro krajské knihovny a zápis nálezů, zkušenosti z praxe (`skills/rodokmen/reference/zkusenosti.md`),
+- kontrolu nemožných dat a nejslabších článků rodokmenu a návod pro vystěhovalce do USA; nápady z projektu
+  [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) (Matt Prusak, licence MIT).
 
 **Instalace v počítači i v cloudu:** claude.ai → Customize → Plugins → Add marketplace → `JirkaLe/rodokmen-lei-skill`, přidat plugin
 a zapnout Sync automatically. **Jen v počítači:**

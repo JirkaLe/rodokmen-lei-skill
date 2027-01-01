@@ -101,7 +101,7 @@ z nich brát snímky: `portaly.md`, formát dat: `data.md`.
   Population Cards, 1850–1910“ na FamilySearch (Meldezettel, částečně indexovaná – jméno, narození, příchod
   a odchod), mladší asi 1904–1975 jen písemnou žádostí u WStLA (placené i při negativním výsledku) → pozůstalost →
   domovská obec.
-- **Vystěhoval se do USA:** lodní seznamy → naturalizace → církevní a krajanské spolky → poznámky na okraji
+- **Vystěhoval se do USA** (podrobně `amerika.md`)**:** lodní seznamy → naturalizace → církevní a krajanské spolky → poznámky na okraji
   v domovské faře. Spojuje **název obce v původním pravopisu**.
 - **Voják:** nejdřív **pluk** (podle domovské obce; doplňovací okrsky pluků uvádí Wredeho přehled) → do 1820
   odvodní listiny (Musterlisten, po plucích a letech) / od 1820 kmenové listy (Grundbuchblätter) → vojenské matriky
