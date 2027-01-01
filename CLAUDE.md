@@ -21,7 +21,8 @@ přednost před zbytkem autorova návodu.
 ## Vydání změny
 1. Zapracuj `poznamky_pro_skill.md` z rodokmenů: obecně, bez jmen a údajů o rodinách. Hotové řádky pak v projektu smaž při dalším kole.
    Každé pravidlo jen na jednom místě, návody nesmí kynout.
-2. `python3 -I tests/spust_vse.py` (`test_brzda` a `test_mezipamet` na Macu neprojdou ani v originálu, chybí adresa 127.0.0.x).
+2. `python3 -I tests/spust_vse.py` (na Macu neprojdou `test_brzda` a `test_mezipamet`, chybí
+   adresa 127.0.0.x; v cloudu `test_ramecky`, chybí ImageMagick 7).
 3. Mění-li se `tools/` nebo `template/`, **zvedni `skills/rodokmen/VERZE`**, jinak ji rodokmeny nepřevezmou. Jen návody a `kolo`:
    číslo nech. `version` v `.claude-plugin/plugin.json` schválně není: plugin se pak řídí uloženými změnami.
 4. Vyzkoušej převzetí na čerstvém klonu jednoho rodokmenu (`novy_projekt.py`, `vercel-build.mjs`, `kontrola.py`), pak ulož a nahraj.

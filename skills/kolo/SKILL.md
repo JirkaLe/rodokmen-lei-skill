@@ -79,7 +79,7 @@ Po každém sloučení, i když git konflikt nehlásil:
 python3 -I KOLO/kontrola_slouceni.py
 python3 -I tools/kontrola.py
 ```
-`ZTRÁTA` oprav vždy. `POSOUDIT` přečti, hlavně „změnily obě verze“ u `P <číslo>` (osoba může zmizet potichu).
+`ZTRÁTA` oprav vždy; jen když jsi dvě položky `SIDE`, `ISSUES` nebo `HYPOTEZY` schválně spojil do jedné, ověř, že v ní je obojí. `POSOUDIT` přečti, hlavně „změnily obě verze“ u `P <číslo>` (osoba může zmizet potichu).
 
 ## 4. Do hlavní verze
 ```bash

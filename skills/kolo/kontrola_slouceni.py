@@ -38,6 +38,23 @@ def nacti(verze, cesta):
     return r.stdout.decode("utf-8") if r.returncode == 0 else None
 
 
+def seznam(jmeno, hodnoty):
+    """Seznam z osoby.py → {označení: položka}; stejně označené se číslují, ať se žádná neschová za jinou."""
+    vysl = {}
+    for x in hodnoty:
+        if isinstance(x, dict):
+            k = f"{x.get('n')} (u {x.get('k')})" if jmeno == "SIDE" else str(x.get("nadpis") or x)
+        else:
+            k = str(x[0]) if isinstance(x, (tuple, list)) and x else str(x)
+        k = zaklad = f"{jmeno} {k}"
+        i = 1
+        while k in vysl:
+            i += 1
+            k = f"{zaklad} #{i}"
+        vysl[k] = x
+    return vysl
+
+
 def polozky(cesta, text):
     """Datový soubor → {klíč: hodnota}. None = soubor nemá položky, které by šlo porovnat."""
     if text is None:
@@ -45,7 +62,10 @@ def polozky(cesta, text):
     if cesta == "data/osoby.py":
         ns = {}
         exec(text, ns)  # vlastní datový soubor projektu, stejně ho čte tools/kontrola.py
-        return {f"{jm} {k}": v for jm in ("P", "LINES", "SAME") for k, v in ns.get(jm, {}).items()}
+        vysl = {f"{jm} {k}": v for jm in ("P", "LINES", "SAME") for k, v in ns.get(jm, {}).items()}
+        for jm in ("SIDE", "ISSUES", "HYPOTEZY"):
+            vysl.update(seznam(jm, ns.get(jm, [])))
+        return vysl
     if cesta.startswith("data/") and cesta.endswith(".json"):
         d = json.loads(text)
         if isinstance(d, list):
