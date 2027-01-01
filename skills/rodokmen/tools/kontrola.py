@@ -468,6 +468,10 @@ def main():
         if os.path.exists(os.path.join(DATA, f)):
             obsah = open(os.path.join(DATA, f), encoding="utf-8-sig").read()
             texty += [(f, odst) for odst in re.split(r"\n\s*\n|\n(?=#)", obsah)]   # odstavce i oddíly „## …“
+    for v in cfg.get("osa") if isinstance(cfg.get("osa"), list) else []:   # vybrané události časové osy
+        if isinstance(v, dict):
+            texty.append((f"časová osa {v.get('nadpis', '')}", " ".join(str(v.get(x) or "") for x in ("datum", "nadpis", "text"))
+                          + " " + str(next((z.get("datum") for z in zaz if z.get("klic") == v.get("zapis")), "") or "")))
     # na web jdou i hypotézy (stránky rodů) a deník
     for h in ns.get("HYPOTEZY", []):   # web ukazuje nadpis, text i položky „jméno – text“ (chybnou položku hlásí kontrola výš)
         if isinstance(h, dict):

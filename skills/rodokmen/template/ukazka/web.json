@@ -41,5 +41,33 @@
    "nadpis": "Svatba na poslední chvíli",
    "text": "Babička Marie Králová se narodila 114 dní po svatbě rodičů."
   }
+ ],
+ "osa": [
+  {
+   "zapis": "holice_snatek_vaclav_novak_katerina_rysava_1786",
+   "nadpis": "Kovář se přižení do Holic",
+   "text": "Václav Novák z Ostřetína si bere dceru holického kováře. Jakub Ryšavý syna nemá, a tak kovárna čp. 112 připadne zeti."
+  },
+  {
+   "datum": "1855",
+   "osoby": [64, 32],
+   "nadpis": "Cholera v kovárně",
+   "text": "Kovář Josef Novák umírá na choleru. Kovárnu přebírá jednatřicetiletý syn Jan, který je ještě svobodný."
+  },
+  {
+   "zapis": "ukazka_krest_jan_novak_1890",
+   "nadpis": "Poslední kovář z čísla 112",
+   "text": "Narodil se Jan Novák. V kovárně, kde přišel na svět, bude kout až do roku 1944."
+  },
+  {
+   "zapis": "ukazka_snatek_jan_novak_josefa_pokorna_1919",
+   "nadpis": "Svatba hned po válce",
+   "text": "Kovář Jan si bere Josefu, dceru sedláka z Dolní Rovně."
+  },
+  {
+   "zapis": "ukazka_scitani_jan_novak_1921",
+   "nadpis": "Tři generace pod jednou střechou",
+   "text": "Sčítání lidu zachytilo Jana s Josefou i jeho rodiče Václava a Barboru."
+  }
  ]
 }
