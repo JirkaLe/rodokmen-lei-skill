@@ -3,6 +3,9 @@
 ## Žijící lidé
 - Na webu jen jméno a rok narození (`note="Žijící – údaje jen základní."`). Žádné adresy, telefony, rodná čísla,
   zdravotní údaje, rozvody, nemanželské děti u žijících či nedávno zemřelých bez souhlasu rodiny.
+- **Jméno žijícího nikdy nezadávej do vyhledávače ani cizí databáze,** ani pro ověření: dotaz odchází cizí službě. Hledej
+  přes zemřelé příbuzné, místo a roky. Za žijícího ber každého bez doloženého úmrtí, kdo se narodil před méně než 100 lety
+  nebo u koho rok narození neznáš a podle příbuzných žít může. Žádost úřadu o zápis z vlastní rodiny píše a posílá uživatel.
 - Citlivé věci z nedávné minulosti (sebevraždy, věznění, nemoci) – zeptej se uživatele, jestli a jak je zmínit.
 - Matriční údaje starší než lhůty jsou veřejné, ale ohleduplnost platí i pro ně (zbytečně nezesměšňovat).
 

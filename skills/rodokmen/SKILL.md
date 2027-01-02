@@ -30,6 +30,8 @@ Najdeš v ní `tools/` (nástroje), `template/` (šablona projektu a webu) a `re
   archivu) a odpověď tam zapiš. Platí, jen když je uživatel u toho (ne v naplánované úloze), v prohlížeči, po jednom snímku
   a tempem z `portaly.md`. Podmínky a CAPTCHU odklikává on. Zákaz skriptů, brzda a stopka po odmítnutí platí dál i s „ano“.
 - **Než začneš hledat, přečti `reference/zkusenosti.md`** – zkušenosti z praxe, které ostatní návody nemají.
+- **Úkoly pro uživatele** (hledání, kam nesmíš, dopisy, badatelna) veď v `data/ukoly.md` (`data.md`), ne jen v chatu. Na začátku kola
+  zapracuj nové odpovědi, na konci řekni, které úkoly čekají a na které dopisy nepřišla odpověď.
 - **Rozhovor s rodinou:** u každého údaje zapiš, jak to dotyčný ví (viděl sám, slyšel od koho, rodinná tradice). Ptej se otevřeně
   a neříkej předem, co čekáš. Odešel-li někdo do USA nebo tam rodina žije, čti `reference/amerika.md`.
 
@@ -279,12 +281,12 @@ zapracuj poznámky rovnou v repozitáři skillu podle jeho `CLAUDE.md`. Postup o
   automatické procházení stovek záznamů vede k **zablokování účtu**. Čti jen to, co uživatel otevře, nebo co potřebuješ jednotlivě.
 - Nezadávej za uživatele hesla, platební údaje, neřeš CAPTCHA, nekupuj předplatné.
 - Neobcházej brzdu `tools/slusne.py` ani blokaci archivu.
-- Nedávej na web podrobnosti o žijících lidech bez jejich souhlasu.
+- Nedávej na web podrobnosti o žijících lidech bez jejich souhlasu a jejich jména nezadávej do vyhledávačů (`soukromi.md`).
 - Nepřepisuj data bez zálohy v gitu; po větším kroku navrhni uložení (`git add -A && git commit -m "…"`).
 
 ## Soubory projektu
 `data/`: `STAV.md` (vstupní bod), `osoby.py` (předci, `LINES`, `SIDE`, `ISSUES`, `HYPOTEZY`, `SAME`), `zaznamy.json`,
-`svazky.json`, `prepisy.json`, `zvyrazneni.json`, `research_log.md` (deník), `udaje_od_rodiny.md`, `archivni_dotazy.md`,
+`svazky.json`, `prepisy.json`, `zvyrazneni.json`, `research_log.md` (deník), `udaje_od_rodiny.md`, `archivni_dotazy.md`, `ukoly.md`,
 `zajimavosti.md`, `pribeh.md`, `web.json`, `dokumenty.json`, `mista.json` (formát `reference/data.md`). Dál `vyrezy/`
 a `zdroje/` (výřezy pro web / plné rozlišení), `dokumenty/` (originály od rodiny), `pracovni/` (nejde na web),
 `poznamky_pro_skill.md`, `tools/` (kopie ze skillu – aktualizuje se celý projekt přes `novy_projekt.py`), `web/`.
@@ -309,7 +311,6 @@ místo, jinak archiv zablokuje požadavky.
 | `soal_zoomify.py` | snímek SOA Litoměřice (knihu najdi v prohlížeči); ZA Opava jen v prohlížeči (`portaly.md`) |
 | `cintoriny.py` | hroby na slovenských hřbitovech (cintoriny.sk) |
 | `zayt.py` | židovské matriky a familiantské knihy (zayt.org) |
-| `matricula_dl.sh`, `matricula_batch.sh` | snímky z Matriculy (Rakousko, Bavorsko, Polsko…) |
 | `anno.py`, `anno_snap.py`, `kramerius.py` | noviny: ANNO (rakouské, `--ztraty` = seznamy ztrát 1914–1919), Kramerius (české) |
 | `mapa_knihy.py` | mapa knihy po vsích a montáž sloupce jmen (`matriky.md`) |
 | `fary.py`, `knihy.py` | společné přehledy: ves → fara → archiv s dostupnými roky; pomůcky ke knihám (`data.md`) |

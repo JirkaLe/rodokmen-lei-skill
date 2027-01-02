@@ -18,7 +18,8 @@ pak konec `research_log.md` a sekci „Rozpracováno“.
 | `data/research_log.md` | Deník VŠECH hledání, i neúspěšných. |
 | `data/udaje_od_rodiny.md` | Co řekla rodina, rodinné dokumenty. |
 | `data/zajimavosti.md`, `data/pribeh.md` | Texty na web. |
-| `data/archivni_dotazy.md` | Co by šlo zjistit jen v archivu. |
+| `data/archivni_dotazy.md` | Co by šlo zjistit jen v archivu (je na webu). |
+| `data/ukoly.md` | Co musí udělat uživatel: hledání, dopisy, návštěvy (na web nejde). |
 | `data/mista.json`, `data/dokumenty.json`, `data/web.json` | Mapa, rodinné fotky a dokumenty, nastavení webu. |
 | `vyrezy/`, `zdroje/` | Výřezy zápisů pro web (1800 px) a v plném rozlišení. |
 | `dokumenty/` | Rodinné dokumenty a fotky od uživatele (originály). |

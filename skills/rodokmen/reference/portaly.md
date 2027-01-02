@@ -427,13 +427,13 @@ Soukromý web s kopiemi knih z Národního archivu. Kdyby odmítal, čti knihu u
 Známější Brňané, ale i řemeslníci a úředníci: adresy, povolání, **hrob**. `brno_encyklopedie.py hledat "Bakala dirigent"` vrací
 jen prvních ~30 zásahů, proto přidávej slova; `detail osobnosti:15` vypíše celé heslo.
 
-## Matricula (Rakousko, Bavorsko, Polsko…; data.matricula-online.eu) – `tools/matricula_*.sh`
-- Bez přihlášení. Seznam knih: `…/de/oesterreich/<diecéze>/<farnost>/?page=N`; snímek knihy `…/<id>/?pg=<snímek>`
-  (zároveň trvalý odkaz).
-- URL obrázku obsahuje `csrf` a `ctrl` počítané JavaScriptem → je potřeba prohlížeč (Playwright / Claude in Chrome):
-  otevři knihu, klikni na stránku (`.docview-pagelink`), URL obrázku vezmi z `performance.getEntriesByType('resource')`
-  a stáhni `bash tools/matricula_dl.sh "<url>" pracovni/x.jpg`. Víc stránek: soubor řádků „<snímek> <url>“ → `matricula_batch.sh`.
-- Rejstřík najdeš bez prohlížeče: HTML stránky knihy má seznam `labels` s popisky snímků („04-Index Taufe_0001“).
+## Matricula (Rakousko, Bavorsko, Polsko…; data.matricula-online.eu) – stránky otevírá uživatel
+- **Podmínky (ověřeno 1/2027):** snímky i popisy jen jednotlivě přes jejich prohlížeč; automatické a systematické získávání, i skriptem
+  nebo AI agentem, je zakázané. Jednotlivě získaný snímek AI číst smí, pro vlastní výzkum. Proto žádné skripty ani ovládání
+  prohlížeče, ani s „ano“ u čtení s asistentem. Brzda skripty na Matriculu zastaví.
+- **Postup:** zapiš do `data/ukoly.md` odkaz na farnost `…/de/oesterreich/<diecéze>/<farnost>/`, knihu, roky a hledané tvary
+  jména. Uživatel zápis otevře, uloží snímek do `pracovni/` a pošle adresu stránky. Ty čteš z uloženého snímku.
+- Trvalý odkaz na snímek: `…/<id>/?pg=<snímek>`. Rejstřík bývá v seznamu stránek knihy pod popiskem („04-Index Taufe_0001“).
 - Vojenské matriky (např. Štýrský Hradec) tam nejsou – jsou v Kriegsarchivu ve Vídni (offline).
 
 ## Polsko – Geneteka (geneteka.genealodzy.pl)
