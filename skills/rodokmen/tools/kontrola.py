@@ -183,6 +183,8 @@ def main():
         err += souvislosti.spatna_vazba(P)
         warn += souvislosti.nemozna_data(P, SAME)
         info += souvislosti.prehled(P, SAME)
+        for kam, nove in zip((err, warn, info), souvislosti.doklady(P, SAME, zaz, jload("vylouceni.json", {}))):
+            kam += nove
     for k in LINES:
         if k not in range(8, 16):
             err.append(f"LINES: rod {k} – rody mají čísla 8 až 15 (pradědečci a prababičky)")
