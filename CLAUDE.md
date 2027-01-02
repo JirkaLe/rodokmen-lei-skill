@@ -15,7 +15,9 @@ S uživatelem mluv česky a bez žargonu.
 | `skills/rodokmen/AUTOR_VERZE` | z jaké verze autora vycházíme |
 | `tests/kolo/`, `tests/nastroje/`, `tests/spust_vse.py`, `.github/workflows/testy.yml` | testy vlastních částí a jejich spouštění |
 | `tools/`: `kolo_lib`, `vzor_kola`, `fronta_aron`, `souvislosti`, `kramerius_kraj`, `mzk*` | vlastní nástroje |
-| `template/`: `vercel.json`, `.rodokmen/`, `CLAUDE.md`, `web/vercel/`, `web/scripts/vercel-build.mjs` | web na Vercelu |
+| `template/`: `data/vylouceni.json`, `vercel.json`, `.rodokmen/`, `CLAUDE.md`, `web/vercel/`, `web/scripts/vercel-build.mjs` | vyloučení kandidáti, web na Vercelu |
+
+Nápad převzatý z cizího projektu zapiš i s odkazem a licencí do tabulky v `README.md`.
 
 V autorových souborech měň co nejméně, každá změna je možný konflikt při přebírání. Úvodní odstavec „Úpravy této verze“ v `SKILL.md` má
 přednost před zbytkem autorova návodu.

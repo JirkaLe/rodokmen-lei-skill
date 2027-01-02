@@ -4,7 +4,7 @@
 
 Použití (z kořene projektu):
   zapis.py <soubor> <klíč> <vstup.json> [--sloucit | --prepsat]
-    soubor     zaznamy | svazky | prepisy | zvyrazneni | mista | dokumenty   (= data/<soubor>.json)
+    soubor     zaznamy | svazky | prepisy | zvyrazneni | mista | dokumenty | vylouceni   (= data/<soubor>.json)
     klíč       zaznamy: „klic“ zápisu; dokumenty: „img“; ostatní: klíč ve slovníku (id svazku, klíč zápisu, obec)
     vstup.json soubor s jedním objektem JSON (napiš ho nástrojem Write do pracovni/), „-“ = ze vstupu
     --sloucit  jen změní / doplní uvedená pole, ostatní pole položky nechá
@@ -29,7 +29,7 @@ if hasattr(sys.stdin, "reconfigure"):   # vstup „-“ (roura, heredoc) je UTF-
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEZNAMY = {"zaznamy": "klic", "dokumenty": "img"}   # soubory se seznamem: pole, podle kterého se položka pozná
-SLOVNIKY = {"svazky", "prepisy", "zvyrazneni", "mista"}
+SLOVNIKY = {"svazky", "prepisy", "zvyrazneni", "mista", "vylouceni"}
 WS = re.compile(r"\s*")
 
 

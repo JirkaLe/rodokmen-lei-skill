@@ -64,6 +64,36 @@ check("pevně spojení předci", s.pevne(P, {}) == {2, 3, 4, 8, 9}, s.pevne(P, {
 check("SAME: předci za aliasem se berou z hlavní osoby", s.predci(9, {**P, 9: o("TÁŽ")}, {9: 5}) == {10, 11, 20}, s.predci(9, P, {9: 5}))
 check("bez nejistých kroků žádný řádek", s.prehled({1: o("A"), 2: o("B")}, {}) == [])
 
+# doklady pro a proti, druhé čtení, vyloučení kandidáti
+z = lambda k, **kw: dict(klic=k, **kw)   # noqa: E731
+Q = {1: o("Petr", st="fam"), 2: o("Jan", st="fam"), 4: o("Karel", r=["a"]), 8: o("Josef", r=["b"]), 16: o("Šimon", r=["c"])}
+Z = [z("a"), z("b"), z("c")]
+
+
+def dok(zmeny=None, zaz=Z, vyl=None, SAME=None):
+    return s.doklady({k: {**p, **(zmeny or {}).get(k, {})} for k, p in Q.items()}, SAME or {}, zaz, {} if vyl is None else vyl)
+
+
+e, w, i = dok()
+check("vztah bez dokladu, nejdřív ten s víc předky", not e and not w and "(2): 8 Josef → dítě 4 (v sázce 2); 16 Šimon" in " ".join(i), (e, w, i))
+check("společný zápis vztah dokládá", "8 Josef" not in " ".join(dok({8: dict(r=["a", "b"])})[2]))
+check("vazba_r vztah dokládá", dok({8: dict(vazba_r=["a"])})[:2] == ([], []) and "8 Josef" not in " ".join(dok({8: dict(vazba_r=["a"])})[2]))
+check("vazba=prob se jako chybějící doklad nehlásí", "8 Josef" not in " ".join(dok({8: dict(vazba="prob")})[2]))
+check("vazba_r mimo r rodiny", "nemá v „r“" in " ".join(dok({8: dict(vazba_r=["c"])})[1]))
+check("vazba_r na neexistující zápis", "neexistující" in " ".join(dok({8: dict(vazba_r=["x"])})[0]))
+check("vazba_r jako text je chyba", "seznam" in " ".join(dok({8: dict(vazba_r="a")})[0]))
+check("rozpor se hlásí", "nevyřešené rozpory (1): 8 (Josef): věk nesedí [c]" in dok({8: dict(proti=[("c", "věk nesedí")])})[2])
+check("vyřešený rozpor mlčí", "rozpory" not in " ".join(dok({8: dict(proti=[("c", "Vyřešeno: opis")])})[2]))
+check("špatný tvar proti", "dvojic" in " ".join(dok({8: dict(proti=["c"])})[0]))
+check("bez druhého čtení", "(2): a (za ním 2); b (za ním 1)" in " ".join(i), i)
+check("druhé čtení umlčí", "druhého čtení, na kterých stojí další předci (1): b" in " ".join(dok(zaz=[z("a", cteni="podruhe"), z("b"), z("c")])[2]))
+check("neznámé cteni je chyba", "cteni=" in " ".join(dok(zaz=[z("a", cteni="ano"), z("b"), z("c")])[0]))
+V1 = {"x": dict(osoba=8, kdo="Josef, * 1790", proc="zemřel 1793", zapisy=["c"])}
+check("vyloučený kandidát mlčí", dok(vyl=V1)[:2] == ([], []), dok(vyl=V1))
+check("vyloučený kandidát se vrátil", "vyloučeného kandidáta Josef, * 1790" in " ".join(dok({8: dict(r=["b", "c"])}, vyl=V1)[1]))
+check("vyloučený vrácený přes alias", "vyloučeného" in " ".join(dok({16: dict(r=["c"])}, vyl=V1, SAME={16: 8})[1]))
+check("neúplné vyloučení a seznam jsou chyba", dok(vyl={"x": dict(osoba=8, kdo="J")})[0] and dok(vyl=[])[0])
+
 d = tempfile.mkdtemp(prefix="souvislosti_")
 try:
     os.makedirs(os.path.join(d, "data"))
@@ -82,6 +112,11 @@ try:
     check("kontrola.py upozorní na nemožná data", kod == 0 and "upozornění: matka 3" in out, out)
     kod, out = spust({1: o("Petr Novák"), 2: o("Jan Novák", vazba="doc")})
     check("neplatná vazba je chyba", kod == 1 and "může být jen" in out, out)
+    with open(os.path.join(d, "data", "vylouceni.json"), "w", encoding="utf-8") as f:
+        f.write('{"x": {"osoba": 5, "kdo": "Eva"}}')
+    kod, out = spust(P)
+    check("kontrola.py čte vylouceni.json", kod == 1 and "vylouceni.json „x“" in out, out)
+    os.remove(os.path.join(d, "data", "vylouceni.json"))
     kod, out = spust(P, "souvislosti.py")
     check("souvislosti.py jde spustit samo", kod == 0 and "nejslabší články" in out, out)
 finally:

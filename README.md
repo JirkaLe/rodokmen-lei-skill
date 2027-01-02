@@ -4,13 +4,25 @@ Skill pro Claude Code: rodokmen z českých matrik a rodinný web, **pro jeden i
 
 **Skill je v češtině:** návody, hlášky nástrojů i hotový web. Držíme se tím rozhodnutí autora, původní skill je také český.
 
-Vychází ze skillu [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) (autor Jindřich Šaršon, licence MIT) a přidává:
+**Spojuje nejlepší nápady z komunity na jednom místě.** Z projektů jiných lidí bereme jen to, co pomáhá najít předka nebo odhalit chybu,
+a u každého uvádíme, odkud to je.
+
+Základ je skill [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) (autor Jindřich Šaršon, licence MIT), do kterého přispěla řada dalších lidí
+(jmenuje je [CHANGELOG.md](CHANGELOG.md)). Tahle verze přidává:
 - **`kolo`**: řeknete „pokračuj“ a Claude si srovná verze, pracuje, uloží do gitu, vyřeší konflikty, sloučí a zkontroluje web.
   Co smí bez ptaní, určíte v `CLAUDE.md` svého rodokmenu.
 - **web na Vercelu** za rodinnou otázkou, sestaví se sám po sloučení do hlavní verze,
 - nástroje pro krajské knihovny a zápis nálezů, zkušenosti z praxe (`skills/rodokmen/reference/zkusenosti.md`),
-- kontrolu nemožných dat a nejslabších článků rodokmenu a návod pro vystěhovalce do USA; nápady z projektu
-  [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) (Matt Prusak, licence MIT).
+- kontrolu nemožných dat a nejslabších článků rodokmenu a návod pro vystěhovalce do USA,
+- doklady pro a proti u vztahů, seznam vyloučených kandidátů a přednostní druhé čtení zápisů, na kterých stojí nejvíc předků.
+
+| Odkud | Co jsme převzali |
+|---|---|
+| [sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill) (Jindřich Šaršon, MIT) | základ: průvodce, nástroje pro archivy, metodika, web |
+| [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) (Matt Prusak, MIT) | nápady na kontrolu nemožných dat a nejslabších článků, vystěhovalci do USA |
+| [genealogy-research-data-standard](https://github.com/AegisSailor/genealogy-research-data-standard) (AegisSailor, MIT) | nápady: doklady, které údaj potvrzují i vyvracejí, zamítnuté závěry se nemažou, u čtení je vidět, jestli prošlo kontrolou |
+
+Znáte další dobrý nápad? [Založte issue](https://github.com/JirkaLe/rodokmen-lei-skill/issues), bez údajů o rodinách.
 
 **Instalace v počítači i v cloudu:** claude.ai → Customize → Plugins → Add marketplace → `JirkaLe/rodokmen-lei-skill`, přidat plugin
 a zapnout Sync automatically. **Jen v počítači:**

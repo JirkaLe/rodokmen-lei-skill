@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Souvislosti mezi předky: nemožná data a nejslabší články rodokmenu. Volá ho kontrola.py, jde spustit i sám.
+"""Souvislosti mezi předky: nemožná data, nejslabší články rodokmenu a doklady vztahů. Volá ho kontrola.py, jde spustit i sám.
 
 Použití (z kořene projektu): python3 -I tools/souvislosti.py [složka projektu]
 
@@ -8,8 +8,11 @@ věk přes 110 let. Hlásí jen to, co nesedí při každém výkladu nepřesné
 
 Nejslabší články: krok „toto dítě patří těmto rodičům“ je nejistý, když je rodič prob nebo mh, od pradědečků dál i fam,
 nebo má vazba="prob" (osoba doložená, vztah k dítěti ne). Řadí je podle toho, kolik známých předků za krokem stojí.
+
+Doklady (formát reference/data.md): předci bez zápisu, který je spojuje s dítětem, nevyřešené rozpory (proti), zápisy bez
+druhého čtení (cteni) a vyloučení kandidáti (data/vylouceni.json), kteří se do rodokmenu vrátili.
 """
-import calendar, datetime, os, re, sys
+import calendar, datetime, json, os, re, sys
 
 ASI = re.compile(r"^(?:asi|cca|kolem|okolo|≈)\.?\s*", re.I)
 MESICE = {m: i for i, dvojice in enumerate((
@@ -170,6 +173,88 @@ def spatna_vazba(P):
             for k in cisla(P) if "vazba" in P[k] and P[k]["vazba"] != "prob"]
 
 
+def vypis(zacatek, polozky, kolik):
+    """Jeden řádek z [(váha, text)], nejdůležitější první; bez položek nic."""
+    polozky = [t for _, t in sorted(polozky, key=lambda x: -x[0])]
+    return [f"{zacatek} ({len(polozky)}): " + "; ".join(polozky[:kolik])
+            + (f" … a dalších {len(polozky) - kolik}" if len(polozky) > kolik else "")] if polozky else []
+
+
+def vazby_bez_dokladu(P, SAME):
+    """[(váha, číslo rodiče)]: doložený rodič, kterého s dítětem nespojuje žádný zápis (vazba_r ani společný zápis v r)."""
+    out, hotovo = [], set()
+    zapisy = lambda k: set(P[k].get("r", [])) | set(P[SAME.get(k, k)].get("r", []))   # noqa: E731
+    for k in cisla(P):
+        r, d = SAME.get(k, k), SAME.get(k // 2, k // 2)
+        # u rodičů a prarodičů (pod 8) stačí rodina, zápisy ještě nejsou přístupné
+        if k < 8 or r not in P or k // 2 not in P or d not in P or (r, d) in hotovo or neznamy(P[r]):
+            continue
+        hotovo.add((r, d))
+        if P[r].get("st") == "doc" and P[k].get("vazba") != "prob" and not P[k].get("vazba_r") \
+                and not zapisy(k) & zapisy(k // 2):
+            out.append((len(predci(k, P, SAME)) + 1, k))
+    return sorted(out, key=lambda x: (-x[0], x[1]))
+
+
+def doklady(P, SAME, zaznamy, vylouceni, kolik=5):
+    """(chyby, upozornění, informace) o dokladech pro a proti, druhém čtení a vyloučených kandidátech."""
+    err, warn = [], []
+    klice = {z.get("klic") for z in zaznamy}
+    cituje, rozpory = {}, []
+    for k in cisla(P):
+        p, kdo = P[k], f"{k} ({P[k].get('n')})"
+        for r in p.get("r", []):
+            cituje.setdefault(r, set()).add(k)
+        vr, proti = p.get("vazba_r", []), p.get("proti", [])
+        if not isinstance(vr, (list, tuple)):
+            err.append(f"osoba {kdo}: vazba_r má být seznam klíčů zápisů")
+            vr = []
+        rodina = set(p.get("r", [])) | set(P.get(k // 2, {}).get("r", []))
+        for r in vr:
+            if r not in klice:
+                err.append(f"osoba {kdo}: vazba_r odkazuje na neexistující zápis '{r}'")
+            elif r not in rodina:
+                warn.append(f"osoba {kdo}: zápis '{r}' z vazba_r nemá v „r“ ani rodič, ani dítě (zapis.py odkaz)")
+        if not isinstance(proti, (list, tuple)) or any(
+                not (isinstance(x, (list, tuple)) and len(x) == 2 and all(isinstance(y, str) for y in x)) for x in proti):
+            err.append(f"osoba {kdo}: proti má být seznam dvojic (\"klíč zápisu\", \"co nesedí\")")
+            continue
+        for r, text in proti:
+            if r not in klice:
+                err.append(f"osoba {kdo}: proti odkazuje na neexistující zápis '{r}'")
+            elif not text.startswith("Vyřešeno:"):
+                rozpory.append((len(predci(k, P, SAME)), f"{kdo}: {text} [{r}]"))
+    bez_cteni = []
+    for z in zaznamy:
+        k = z.get("klic")
+        if z.get("cteni") not in (None, "podruhe", "clovek"):
+            err.append(f"zápis {k}: cteni={z['cteni']!r} – může být jen \"podruhe\" nebo \"clovek\", jinak pole vynech")
+        elif not z.get("cteni") and not z.get("ukazka"):
+            vaha = max((len(predci(o, P, SAME)) for o in cituje.get(k, ())), default=0)
+            if vaha:
+                bez_cteni.append((vaha, f"{k} (za ním {vaha})"))
+    if not isinstance(vylouceni, dict):
+        err.append("vylouceni.json: má být slovník {\"klíč\": {\"osoba\": …, \"kdo\": …, \"proc\": …}}")
+        vylouceni = {}
+    for v, x in vylouceni.items():
+        if not isinstance(x, dict) or not x.get("kdo") or not x.get("proc") or x.get("osoba") not in P \
+                or not isinstance(x.get("zapisy", []), list):
+            err.append(f"vylouceni.json „{v}“: chybí kdo nebo proc, zapisy není seznam, nebo osoba není číslo z osoby.py")
+            continue
+        cislo = SAME.get(x["osoba"], x["osoba"])
+        for r in x.get("zapisy", []):
+            if r not in klice:
+                err.append(f"vylouceni.json „{v}“: neexistující zápis '{r}'")
+            elif any(SAME.get(o, o) == cislo for o in cituje.get(r, ())):
+                warn.append(f"osoba {x['osoba']} ({P[x['osoba']].get('n')}) cituje zápis '{r}' vyloučeného kandidáta "
+                            f"{x['kdo']} ({x['proc']}) – odpoj ho, nebo vyloučení oprav")
+    info = (vypis("nevyřešené rozpory", rozpory, kolik)
+            + vypis("vztah k dítěti bez zápisu, doplň vazba_r, nebo vazba=\"prob\"",
+                    [(n, f"{k} {P[k].get('n')} → dítě {k // 2} (v sázce {n})") for n, k in vazby_bez_dokladu(P, SAME)], kolik)
+            + vypis("zápisy bez druhého čtení, na kterých stojí další předci", bez_cteni, kolik))
+    return err, warn, info
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] in (["-h"], ["--help"]):
         sys.exit(__doc__.strip())
@@ -180,4 +265,11 @@ if __name__ == "__main__":
     ns = {}
     exec(open(os.path.join(koren, "data", "osoby.py"), encoding="utf-8-sig").read(), ns)
     osoby, same = ns.get("P", {}), ns.get("SAME", {})
-    print("\n".join(spatna_vazba(osoby) + nemozna_data(osoby, same) + prehled(osoby, same, 20)) or "Nic nesedícího ani nejistého.")
+
+    def jload(jmeno, jinak):
+        cesta = os.path.join(koren, "data", jmeno)
+        return json.load(open(cesta, encoding="utf-8-sig")) if os.path.exists(cesta) else jinak
+    radky = spatna_vazba(osoby) + nemozna_data(osoby, same) + prehled(osoby, same, 20)
+    for cast in doklady(osoby, same, jload("zaznamy.json", []), jload("vylouceni.json", {}), 20):
+        radky += cast
+    print("\n".join(radky) or "Nic nesedícího ani nejistého.")

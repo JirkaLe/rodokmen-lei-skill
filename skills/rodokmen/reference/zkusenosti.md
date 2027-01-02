@@ -38,7 +38,7 @@ oddílu, ne jako deník podle dat.
 - **Nečitelné příjmení neluštit donekonečna:** vypiš z rejstříku křtů všechny rodiny té vsi a doby a hledej podle
   křestních jmen rodičů. Když osoba pod čteným písmenem není, ačkoli rok a dům sedí, je nejspíš špatně přečtené.
 - **Doklad o osobě není doklad o vztahu.** Zápis musí spojit právě toto dítě s právě těmito rodiči. Je-li rodič doložený, ale
-  vztah jen pravděpodobný, dej mu v `osoby.py` `vazba="prob"` a do `note` důvod. Otce a matku posuzuj zvlášť: porovnej svatbu
+  vztah jen pravděpodobný, dej mu v `osoby.py` `vazba="prob"` a do `note` důvod; je-li vztah doložený, zapiš čím (`vazba_r`). Otce a matku posuzuj zvlášť: porovnej svatbu
   s daty dětí, starší děti mohou být z prvního manželství.
 - **Dva stejnojmenní hospodáři:** vypiš všechny nositele jména, rozděl je podle vsi a manželky a porovnej data (dítě jednoho
   těsně před svatbou druhého). Často rozhodne úmrtí jednoho z nich s věkem a manželkou. Když ne, rodiče nepřipojuj.
@@ -54,6 +54,7 @@ oddílu, ne jako deník podle dat.
 - U pravděpodobného ztotožnění zapiš, **čím by se dalo vyvrátit**.
 
 ## Čtení
+- **Druhé čtení** nejdřív u zápisů, které vypíše `kontrola.py` (stojí na nich nejvíc předků); ověřeným dej `cteni` (`data.md`).
 - **Revize po každých asi 50 zápisech:** vylosuj (ne vyber) asi 10 zápisů, i těch jistých. Přečti výřez naslepo ve velkém
   přiblížení, teprve pak porovnej s přepisem. Čte-li pomocník, nedávej mu jména, očekávání ani výmluvný název souboru, jen „kdo
   se narodil a kdo jsou rodiče?“. Vyjde-li jiný rodič nebo víc než jedna chyba z deseti, zkontroluj další. Chyby

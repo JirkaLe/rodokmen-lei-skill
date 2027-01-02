@@ -47,6 +47,11 @@ P = {
   (`--osoby`, `--ged-id`) nebo `zapis.py ged`, ručně je neměň.
 - `vazba="prob"` (nepovinné) – osoba je doložená, ale že je rodičem osoby s polovičním číslem, je jen pravděpodobné; důvod do
   `note`. Bere ji `souvislosti.py`, web ukazuje jen `note`.
+- **Doklady pro a proti** (nepovinné, na web ani do GEDCOM nejdou, hlídá je `kontrola.py`):
+  - `vazba_r=["holice_krest_josef_novak_1920"]` u rodiče: zápis, který ho **jmenuje jako rodiče** osoby s polovičním číslem, nejčastěji
+    její křest. Měj ho i v `r` (dítěte nebo rodiče). Bez `vazba_r` kontrola uzná jakýkoli společný zápis v `r` obou, což je slabší.
+  - `proti=[("holice_umrti_jan_novak_1944", "věk 60 let ukazuje na narození 1884")]` u osoby, které se rozpor týká. Zápis, který
+    odporuje, nikdy nevynechávej. Po rozhodnutí řádek nech a text začni „Vyřešeno: …“ s důvodem. Do `ISSUES` patří jen to, co má vidět rodina.
 - `r` klíče zápisů ze `zaznamy.json`; přidávej je `python3 -I tools/zapis.py odkaz <číslo> <klíč> [<klíč> …]` (u `SIDE`
   místo čísla část jména) – nástroj zachová zbytek souboru a ověří, že zápis existuje. `st` viz `matriky.md`: `doc` přečteno v matrice, `prob` pravděpodobné,
   `fam` od rodiny (i strom, který si rodina vede sama, např. GEDCOM z jejího MyHeritage), `mh` cizí strom z internetu, `unk`.
@@ -70,8 +75,16 @@ P = {
 - `druh`: N, O, Z, I (index/rejstřík), S (sčítání – jeden zápis na sčítací arch, klíč v `r` všech členů domácnosti;
   vzor přepisu v `scitani.md`), J (jiný pramen).
 - `datum` jako v češtině („14. 2. 1890“, „3/1867“, „1797“) – web podle něj řadí.
+- `cteni` (nepovinné): `"podruhe"` = přečteno znovu naslepo a sedí (`zkusenosti.md` → Čtení), `"clovek"` = potvrdil uživatel nebo jiný člověk.
+  Bez pole = čteno jednou. Doplň přes `zapis.py zaznamy <klíč> … --sloucit`. Změníš-li přepis, pole smaž.
 - `shrnuti` je souhrn, ne přepis. **Převzatý výzkum bez snímku:** souhrn nedávej do `orig` v `prepisy.json`, nevyráběj
   výřez ani rámeček a poznamenej, že podklad chybí; `kontrola.py` ho má dál hlásit.
+
+## `vylouceni.json` – kdo to není
+`{"jan_novak_1888_holice": {"osoba": 8, "kdo": "Jan Novák, * 1888 Holice čp. 5", "proc": "zemřel 1891 ve 3 letech", "zapisy": ["holice_umrti_jan_novak_1891"]}}`
+- Kandidát na předka `osoba`, kterého jsi prověřil a vyloučil. Zapiš ho hned (`zapis.py vylouceni <klíč> pracovni/x.json`). `zapisy` (nepovinné)
+  = zápisy, které patří **jen jemu**; začne-li je předek citovat, kontrola to ohlásí.
+- Vyluč jen na základě dokladu, samotné „nenašel jsem“ nestačí. Ukáže-li se později opak, položku smaž a důvod napiš do deníku. Na web nejde.
 
 ## `svazky.json`
 `{"1a0b2337": {"archiv": "SOA Zámrsk – Sbírka matrik…", "portal": "ARON", "svazek": "N Holice 1880–1900, sign. …",
@@ -148,7 +161,7 @@ Viz `web.md`.
 ## Odkazy na osoby (slug)
 Slug = jméno bez diakritiky + rok, např. `jan-novak-1890`; při kolizi přidá číslo osoby. Přesné slugy po `npm run data`
 v `web/src/data/site.json` (`people`). Při přejmenování osoby se slug změní – oprav odkazy v textech.
-Při přečíslování předků promítni změny do `SIDE.k`, klíčů `LINES`, číselných odkazů v `web.json` i odkazů na osoby
+Při přečíslování předků promítni změny do `SIDE.k`, `osoba` ve `vylouceni.json`, klíčů `LINES`, číselných odkazů v `web.json` i odkazů na osoby
 v příbězích; potom spusť kontrolu a znovu vytvoř web.
 
 ## Import rodinného stromu (Fáze 1)

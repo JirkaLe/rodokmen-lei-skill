@@ -15,6 +15,8 @@
 #   r    klíče zápisů z data/zaznamy.json, které osobu dokládají
 #   note poznámka: proč je údaj nejistý, rozpory, odkud se vzal
 #   vazba="prob"  jen když je osoba doložená, ale vztah k dítěti (poloviční číslo) ne; důvod do note
+#   vazba_r=["klic"]  zápis, který tuto osobu dokládá jako rodiče dítěte (nejčastěji křest dítěte)
+#   proti=[("klic", "co nesedí")]  zápis, který údaji odporuje; po rozhodnutí text začni „Vyřešeno: …“
 #   sex  jen u osoby 1: "M" nebo "F" (u ostatních plyne z čísla)
 # Žijící lidé: jen jméno a rok narození (soukromí), note="Žijící – údaje jen základní."
 # Neznámý otec nemanželského dítěte: dict(n="otec neuveden", st="unk", f=[], note="…")

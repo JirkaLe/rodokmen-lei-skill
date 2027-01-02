@@ -54,7 +54,7 @@ z nich brát snímky: `portaly.md`, formát dat: `data.md`.
 - **Nalezenci:** bez rodičů – spoj přes číslo nalezince (vídeňský nalezinec, Findelhaus) a obec kojné.
 - **Vojáci:** dva znaky jsou **pluk a domovská obec** (z kmenového listu), ne jen místo narození.
 - Před zápisem „tatáž osoba“ vyjmenuj **ostatní kandidáty** stejného jména ve farnosti a u každého, proč nesedí
-  (do `note` nebo do deníku). A napiš, jaký nový doklad by závěr vyvrátil.
+  (do `data/vylouceni.json`, formát `data.md`). A napiš, jaký nový doklad by závěr vyvrátil.
 
 ## Chyby, na které si dát pozor
 (Doplněk k „Typickým pastem“ v `matriky.md`.)

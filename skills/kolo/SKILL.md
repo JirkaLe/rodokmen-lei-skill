@@ -67,7 +67,7 @@ obojí. Nikdy `--ours` / `--theirs` na celý datový soubor.
 | `data/ukoly.md` | Nechat úkoly z obou stran, novějším dát další volná čísla. U téhož úkolu platí pokročilejší stav a zůstává odpověď. |
 | `data/STAV.md` | Nechat odstavce obou podle data. „Další na řadě“ spojit a vyškrtnout, co je už vyřešené. |
 | `data/*.json` | Nechat položky z obou stran; hlídat čárky. |
-| `data/osoby.py` | Stejné Kekulého číslo = tatáž osoba: spojit fakta (`f`) i zápisy (`r`), `doc` má přednost před `prob`, `fam` a `mh`. |
+| `data/osoby.py` | Stejné Kekulého číslo = tatáž osoba: spojit fakta (`f`) i zápisy (`r`), `doc` má přednost před `prob`, `fam` a `mh`. Stejně spojit `vazba_r` a `proti`. |
 | `data/zajimavosti.md`, `data/pribeh.md` | Nechat oba texty, stejný příběh spojit do jednoho. |
 | `vyrezy/`, `zdroje/` | Stejný název, jiný obrázek: prohlédnout oba. Tentýž zápis → lepší výřez, různé → jeden přejmenovat i v datech. |
 | `web/package-lock.json` | Vzít verzi z `main` a ve `web/` spustit `npm install`. |
