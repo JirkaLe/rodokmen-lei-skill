@@ -59,9 +59,9 @@ Poznámka u křtu („v Americe“, vyžádaný křestní list), chybějící ro
 „nyní v Americe“ v pozemkové knize nebo pozůstalosti, žádosti o pas ve fondu okresního úřadu (zeptej se archivu), místní týdeník.
 
 ## Šetrně a soukromě
-- Platí brzda i pravidla z `portaly.md`. Kde web AI nechce (Find a Grave, Newspapers.com; ověř `<web>/robots.txt`), připrav
-  přesný seznam k vyhledání a stránku otevře uživatel. FamilySearch: postup v `portaly.md`.
-- **Žijící příbuzné v USA nehledej** na lidech, sociálních sítích ani v databázích adres a nedávej je do dotazů. Novější nekrology
+- Platí brzda i pravidla z `portaly.md`. Kde web AI nebo programy nechce (Find a Grave, Newspapers.com, BillionGraves, stevemorse.org;
+  Ellis Island programy podle jiných badatelů odmítá), stránku otevírá uživatel: úkol do `data/ukoly.md`. Jiné weby ověř v `<web>/robots.txt`. FamilySearch: postup v `portaly.md`.
+- **Žijící příbuzné v USA nehledej** ani na sociálních sítích a v databázích adres (`soukromi.md`). Novější nekrology
   jmenují žijící pozůstalé: použij je k pochopení rodiny, jména žijících nezapisuj. Kontaktuje je uživatel, na web podle `soukromi.md`.
 
 ## Zápis do dat

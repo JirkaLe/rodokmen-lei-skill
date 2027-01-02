@@ -68,6 +68,10 @@ ZAKAZ["soapraha.cz"] = (            # SOA Praha (eBadatelna): od 2. 11. 2026 rob
     "SOA Praha (eBadatelna) od 2. 11. 2026 nástroj rodokmen zakazuje (robots.txt, HTTP 403) – ebadatelna.py ani vlastní "
     "skripty nepoužívej. Matriky čti v prohlížeči eBadatelny: výřez zápisu ze snímku, který prohlížeč načetl, a snímek "
     "obrazovky (reference/portaly.md, SOA Praha). Neobcházej to (jiný User-Agent, nástroj, hlavičky).")
+ZAKAZ["matricula-online.eu"] = (    # Matricula: podmínky užití (1/2027) zakazují skripty i AI agenty
+    re.compile(r"(?!)"),             # skriptům nic
+    "Matricula skripty ani AI agenty nepovoluje (podmínky užití) – knihu otevírá uživatel, uloží snímek do pracovni/ "
+    "a ty čteš z něj (reference/portaly.md, Matricula). Neobcházej to (jiná adresa, nástroj, prohlížeč).")
 ZAKAZ["archives.cz"] = (            # ZA Opava: robots.txt „Disallow: /“, od 11/2026 obrázky skriptům 403/404, jen prohlížeč
     re.compile(r"(?!)"),             # skriptům nic
     "ZA Opava (digi.archives.cz, images.archives.cz) od listopadu 2026 nástroje nepouští (robots.txt, obrázky "

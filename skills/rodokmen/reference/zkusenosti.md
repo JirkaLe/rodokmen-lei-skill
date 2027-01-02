@@ -20,8 +20,12 @@ oddílu, ne jako deník podle dat.
   kam se vdala dcera.
 - **Pole „Obsah“ u všech knih fary,** i starších a mladších: zvláštní seznamy (mor, vojáci, nemanželské křty), mezery
   a zápisy mimo hlavní řadu. Popis ani roky v názvu knihy nemusí být úplné, ověř první snímky.
-- **Neúplná kniha je slabý důkaz.** Spočítej zápisy za rok. Chybějí-li celé měsíce, napiš do deníku „kniha neúplná“,
-  ne „nekonal se“.
+- **„Nenalezeno“ musí něco dokazovat.** Ověř, že stejné hledání ve stejném rejstříku, knize nebo databázi najde zápis, o kterém
+  víš, že tam je, a napiš ho do deníku („kontrola: …“). Nenajde-li ho, je chyba v hledání. Ostatní neúspěchy piš jinak,
+  o předkovi nic neříkají a zkusí se znovu:
+  - **odmítnuto** – CAPTCHA, přihlášení, blokace nebo chyba archivu,
+  - **nedokončeno** – co zbývá projít,
+  - **neúplné** – které roky nebo strany chybějí. Spočítej zápisy za rok, chybět mohou i celé měsíce; nepiš „nekonal se“.
 - Nejstarší matriky výjimečně leží v Národním archivu a v online katalozích chybí. Národní ARON (archiv.gov.cz/aron)
   má stejné rozhraní jako ARON Zámrsk, jen cestu `/aron/api/aron`.
 

@@ -64,6 +64,7 @@ obojí. Nikdy `--ours` / `--theirs` na celý datový soubor.
 | Soubor | Jak sloučit |
 |---|---|
 | `data/research_log.md` | Nechat řádky z obou stran, novějším dát další volná čísla a opravit odkazy na ně. |
+| `data/ukoly.md` | Nechat úkoly z obou stran, novějším dát další volná čísla. U téhož úkolu platí pokročilejší stav a zůstává odpověď. |
 | `data/STAV.md` | Nechat odstavce obou podle data. „Další na řadě“ spojit a vyškrtnout, co je už vyřešené. |
 | `data/*.json` | Nechat položky z obou stran; hlídat čárky. |
 | `data/osoby.py` | Stejné Kekulého číslo = tatáž osoba: spojit fakta (`f`) i zápisy (`r`), `doc` má přednost před `prob`, `fam` a `mh`. |
